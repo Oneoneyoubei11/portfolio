@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>丸丸柚贝 — 个人作品集</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Noto+Sans+SC:wght@400;500;600;700;900&display=swap" rel="stylesheet">
+<style>
+/* ============ RESET & BASE ============ */
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0a0a0f;
+  --bg2:#12121a;
+  --bg3:#1a1a26;
+  --bg4:#22222f;
+  --text:#e8e8ef;
+  --text2:#a0a0b8;
+  --text3:#6a6a82;
+  --accent:#6c5ce7;
+  --accent2:#a29bfe;
+  --accent-glow:rgba(108,92,231,.25);
+  --green:#00cec9;
+  --pink:#fd79a8;
+  --orange:#fdcb6e;
+  --red:#ff6b6b;
+  --card-border:rgba(255,255,255,.06);
+  --radius:14px;
+  --radius-sm:10px;
+}
+html{scroll-behavior:smooth;font-size:16px}
+body{
+  font-family:'Noto Sans SC','Inter',system-ui,-apple-system,sans-serif;
+  background:var(--bg);color:var(--text);
+  line-height:1.6;overflow-x:hidden;
+  -webkit-font-smoothing:antialiased;
+}
+a{color:inherit;text-decoration:none}
+img{max-width:100%;display:block}
+
+/* ============ LAYOUT ============ */
+.container{max-width:1200px;margin:0 auto;padding:0 24px}
+
+/* ============ NAV ============ */
+.nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  background:rgba(10,10,15,.82);
+  backdrop-filter:blur(20px);-webkit-backdrop-filter:blur(20px);
+  border-bottom:1px solid var(--card-border);
+  transition:box-shadow .3s;
+}
+.nav.scrolled{box-shadow:0 4px 30px rgba(0,0,0,.4)}
+.nav-inner{
+  max-width:1200px;margin:0 auto;padding:0 24px;
+  display:flex;align-items:center;justify-content:space-between;height:60px;
+}
+.nav-logo{font-weight:700;font-size:1.1rem;color:var(--accent2)}
+.nav-links{display:flex;gap:24px;list-style:none}
+.nav-links a{
+  font-size:.875rem;color:var(--text2);transition:color .2s;
+  position:relative;
+}
+.nav-links a:hover,.nav-links a.active{color:var(--accent2)}
+.nav-links a::after{
+  content:'';position:absolute;bottom:-4px;left:0;width:0;height:2px;
+  background:var(--accent2);transition:width .25s;
+}
+.nav-links a:hover::after,.nav-links a.active::after{width:100%}
+.nav-mobile-btn{display:none;background:none;border:none;color:var(--text);cursor:pointer;font-size:1.4rem}
+
+/* ============ HERO ============ */
+.hero{
+  padding:160px 0 60px;
+  text-align:center;
+  position:relative;overflow:hidden;
+}
+.hero::before{
+  content:'';position:absolute;top:-200px;left:50%;transform:translateX(-50%);
+  width:800px;height:800px;
+  background:radial-gradient(circle,rgba(108,92,231,.12) 0%,transparent 70%);
+  pointer-events:none;
+}
+.hero-badge{
+  display:inline-block;
+  padding:6px 18px;border-radius:999px;
+  background:rgba(108,92,231,.12);border:1px solid rgba(108,92,231,.25);
+  color:var(--accent2);font-size:.8rem;font-weight:500;
+  margin-bottom:20px;letter-spacing:.5px;
+}
+.hero h1{
+  font-size:clamp(2.4rem,6vw,4rem);font-weight:900;
+  background:linear-gradient(135deg,#fff 0%,var(--accent2) 50%,var(--pink) 100%);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+  margin-bottom:12px;line-height:1.2;
+}
+.hero-subtitle{
+  font-size:clamp(1rem,2.5vw,1.25rem);color:var(--text2);
+  max-width:640px;margin:0 auto 32px;line-height:1.7;
+}
+.hero-platforms{
+  display:flex;gap:14px;justify-content:center;flex-wrap:wrap;
+}
+.hero-platforms a{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:10px 20px;border-radius:999px;
+  background:var(--bg3);border:1px solid var(--card-border);
+  font-size:.85rem;color:var(--text2);
+  transition:all .25s;
+}
+.hero-platforms a:hover{
+  background:var(--bg4);color:var(--accent2);
+  border-color:rgba(108,92,231,.3);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px rgba(108,92,231,.15);
+}
+.hero-platforms .platform-icon{font-size:1.1rem}
+
+/* ============ STATS BAR ============ */
+.stats{
+  padding:40px 0;
+  border-top:1px solid var(--card-border);
+  border-bottom:1px solid var(--card-border);
+  background:var(--bg2);
+}
+.stats-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(140px,1fr));
+  gap:24px;text-align:center;
+}
+.stat-item .stat-num{
+  font-size:clamp(1.6rem,3vw,2.2rem);font-weight:800;
+  background:linear-gradient(135deg,var(--accent2),var(--green));
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;
+  background-clip:text;
+}
+.stat-item .stat-label{font-size:.8rem;color:var(--text3);margin-top:4px}
+
+/* ============ SECTION ============ */
+.section{padding:80px 0}
+.section-header{margin-bottom:48px}
+.section-header .platform-tag{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:6px 16px;border-radius:999px;
+  font-size:.75rem;font-weight:600;letter-spacing:.5px;
+  margin-bottom:14px;
+}
+.section-header h2{
+  font-size:clamp(1.6rem,4vw,2.2rem);font-weight:800;
+  margin-bottom:10px;
+}
+.section-header p{color:var(--text2);max-width:600px;font-size:.95rem}
+
+/* Platform colors */
+.tag-guixing{background:rgba(108,92,231,.12);color:var(--accent2);border:1px solid rgba(108,92,231,.25)}
+.tag-genai{background:rgba(0,206,201,.1);color:var(--green);border:1px solid rgba(0,206,201,.25)}
+.tag-xiaohongshu{background:rgba(253,121,168,.1);color:var(--pink);border:1px solid rgba(253,121,168,.25)}
+
+/* ============ ARTICLE CARDS ============ */
+.cards-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(320px,1fr));
+  gap:20px;
+}
+.card{
+  background:var(--bg3);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius);
+  padding:24px;
+  transition:all .3s cubic-bezier(.25,.46,.45,.94);
+  position:relative;overflow:hidden;
+  display:flex;flex-direction:column;
+}
+.card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:linear-gradient(90deg,transparent,var(--accent),transparent);
+  opacity:0;transition:opacity .3s;
+}
+.card:hover{
+  transform:translateY(-4px);
+  border-color:rgba(108,92,231,.2);
+  box-shadow:0 12px 40px rgba(0,0,0,.3),0 0 0 1px rgba(108,92,231,.1);
+}
+.card:hover::before{opacity:1}
+.card-clickable{cursor:pointer}
+.card-clickable:hover .card-title{color:var(--accent2)}
+.card-date{font-size:.75rem;color:var(--text3);margin-bottom:8px;font-weight:500}
+.card-title{
+  font-size:.95rem;font-weight:600;line-height:1.5;
+  margin-bottom:12px;transition:color .25s;flex:1;
+}
+.card-meta{
+  display:flex;align-items:center;gap:8px;
+  font-size:.75rem;color:var(--text3);
+}
+.card-meta .badge{
+  padding:3px 10px;border-radius:999px;font-size:.7rem;font-weight:600;
+}
+.badge-article{background:rgba(108,92,231,.12);color:var(--accent2)}
+.badge-video{background:rgba(253,203,110,.12);color:var(--orange)}
+.badge-wechat{background:rgba(0,206,201,.1);color:var(--green)}
+.badge-note{background:rgba(253,121,168,.1);color:var(--pink)}
+.card-link-hint{
+  font-size:.7rem;color:var(--text3);margin-top:10px;
+  padding-top:10px;border-top:1px solid var(--card-border);
+  font-style:italic;
+}
+
+/* ============ SUBSECTION ============ */
+.subsection{margin-bottom:48px}
+.subsection:last-child{margin-bottom:0}
+.subsection-title{
+  font-size:1.15rem;font-weight:700;margin-bottom:20px;
+  display:flex;align-items:center;gap:10px;
+}
+.subsection-title .dot{
+  width:8px;height:8px;border-radius:50%;
+  display:inline-block;flex-shrink:0;
+}
+.dot-purple{background:var(--accent2)}
+.dot-green{background:var(--green)}
+.dot-orange{background:var(--orange)}
+.link-btn{
+  display:inline-flex;align-items:center;gap:8px;
+  padding:12px 24px;border-radius:var(--radius-sm);
+  background:var(--bg3);border:1px solid var(--card-border);
+  color:var(--text2);font-size:.85rem;font-weight:500;
+  transition:all .25s;margin-top:16px;
+}
+.link-btn:hover{
+  background:var(--accent);color:#fff;
+  border-color:var(--accent);
+  transform:translateY(-2px);
+  box-shadow:0 6px 20px var(--accent-glow);
+}
+
+/* ============ GENAI TABS ============ */
+.tabs{
+  display:flex;gap:8px;flex-wrap:wrap;
+  margin-bottom:28px;
+}
+.tab-btn{
+  padding:8px 18px;border-radius:999px;
+  background:var(--bg3);border:1px solid var(--card-border);
+  color:var(--text2);font-size:.8rem;font-weight:500;
+  cursor:pointer;transition:all .25s;
+  white-space:nowrap;
+}
+.tab-btn:hover{border-color:rgba(0,206,201,.3);color:var(--green)}
+.tab-btn.active{
+  background:rgba(0,206,201,.12);border-color:rgba(0,206,201,.4);
+  color:var(--green);
+}
+.tab-content{display:none}
+.tab-content.active{display:block;animation:fadeUp .35s ease}
+
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(12px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ============ XIAOHONGSHU ============ */
+.xhs-profile{
+  background:linear-gradient(135deg,rgba(253,121,168,.08),rgba(253,121,168,.02));
+  border:1px solid rgba(253,121,168,.15);
+  border-radius:var(--radius);padding:28px;
+  margin-bottom:36px;
+  display:flex;align-items:center;gap:24px;flex-wrap:wrap;
+}
+.xhs-avatar{
+  width:72px;height:72px;border-radius:50%;
+  background:linear-gradient(135deg,var(--pink),var(--accent));
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.8rem;font-weight:800;color:#fff;flex-shrink:0;
+}
+.xhs-info{flex:1;min-width:200px}
+.xhs-name{font-size:1.2rem;font-weight:700;margin-bottom:4px}
+.xhs-desc{font-size:.85rem;color:var(--text2);margin-bottom:10px;line-height:1.6}
+.xhs-stats{display:flex;gap:20px;flex-wrap:wrap}
+.xhs-stats span{font-size:.8rem;color:var(--text3)}
+.xhs-stats strong{color:var(--pink);font-weight:700}
+.note-grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fill,minmax(260px,1fr));
+  gap:16px;
+}
+.note-card{
+  background:var(--bg3);
+  border:1px solid var(--card-border);
+  border-radius:var(--radius-sm);
+  padding:20px;
+  transition:all .3s;cursor:pointer;
+  display:flex;flex-direction:column;justify-content:space-between;
+}
+.note-card:hover{
+  transform:translateY(-3px);
+  border-color:rgba(253,121,168,.2);
+  box-shadow:0 8px 30px rgba(253,121,168,.08);
+}
+.note-title{font-size:.88rem;font-weight:600;line-height:1.5;margin-bottom:12px;flex:1}
+.note-card:hover .note-title{color:var(--pink)}
+.note-likes{
+  display:flex;align-items:center;gap:6px;
+  font-size:.8rem;color:var(--pink);font-weight:600;
+}
+
+/* ============ FOOTER ============ */
+.footer{
+  padding:48px 0;
+  border-top:1px solid var(--card-border);
+  text-align:center;
+}
+.footer-links{
+  display:flex;gap:20px;justify-content:center;flex-wrap:wrap;
+  margin-bottom:20px;
+}
+.footer-links a{
+  font-size:.85rem;color:var(--text3);transition:color .2s;
+}
+.footer-links a:hover{color:var(--accent2)}
+.footer-copy{font-size:.75rem;color:var(--text3)}
+
+/* ============ SCROLL INDICATOR ============ */
+.scroll-top{
+  position:fixed;bottom:28px;right:28px;
+  width:44px;height:44px;border-radius:50%;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.2rem;cursor:pointer;
+  opacity:0;transform:translateY(20px);
+  transition:all .3s;z-index:50;
+  border:none;box-shadow:0 4px 16px var(--accent-glow);
+}
+.scroll-top.visible{opacity:1;transform:translateY(0)}
+.scroll-top:hover{transform:translateY(-3px);box-shadow:0 8px 24px var(--accent-glow)}
+
+/* ============ RESPONSIVE ============ */
+@media(max-width:768px){
+  .nav-links{display:none}
+  .nav-links.open{
+    display:flex;flex-direction:column;
+    position:absolute;top:60px;left:0;right:0;
+    background:rgba(10,10,15,.96);
+    backdrop-filter:blur(20px);
+    padding:20px 24px;gap:16px;
+    border-bottom:1px solid var(--card-border);
+  }
+  .nav-mobile-btn{display:block}
+  .hero{padding:120px 0 48px}
+  .section{padding:56px 0}
+  .cards-grid{grid-template-columns:1fr}
+  .note-grid{grid-template-columns:repeat(auto-fill,minmax(220px,1fr))}
+  .xhs-profile{flex-direction:column;text-align:center}
+  .xhs-stats{justify-content:center}
+  .stats-grid{grid-template-columns:repeat(2,1fr)}
+}
+
+.card-cover {
+  width: 100%;
+  aspect-ratio: 16/9;
+  object-fit: cover;
+  border-radius: 10px;
+  margin-bottom: 10px;
+}
+
+@media(max-width:480px){
+  .hero h1{font-size:2rem}
+  .hero-platforms a{padding:8px 14px;font-size:.8rem}
+  .tabs{gap:6px}
+  .tab-btn{padding:6px 14px;font-size:.75rem}
+  .note-grid{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav class="nav" id="nav">
+  <div class="nav-inner">
+    <div class="nav-logo">丸丸柚贝</div>
+    <ul class="nav-links" id="navLinks">
+      <li><a href="#hero">首页</a></li>
+      <li><a href="#guixing">硅星人Pro</a></li>
+      <li><a href="#genai">硅星GenAI</a></li>
+      <li><a href="#xiaohongshu">小红书</a></li>
+    </ul>
+    <button class="nav-mobile-btn" id="navToggle" aria-label="菜单">☰</button>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="container">
+    <div class="hero-badge">✦ 科技自媒体内容创作者 / 深度AI爱好者</div>
+    <h1>丸丸柚贝</h1>
+    <p class="hero-subtitle">专注AI产品测评、大模型横评、AI行业深度分析。<br>在硅星人Pro、硅星GenAI担任核心作者，同时运营小红书账号"哆啦AI梦"，分享实用AI工具和副业变现技巧。</p>
+    <div class="hero-platforms">
+      <a href="https://news.qq.com/omn/author/8QMc339d5IMbvDfY5gVx" target="_blank"><span class="platform-icon">📰</span> 硅星人Pro</a>
+      <a href="#genai"><span class="platform-icon">🧠</span> 硅星GenAI</a>
+      <a href="https://space.bilibili.com/669708183" target="_blank"><span class="platform-icon">📺</span> B站</a>
+      <a href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank"><span class="platform-icon">📕</span> 小红书</a>
+    </div>
+  </div>
+</section>
+
+<!-- STATS -->
+<section class="stats">
+  <div class="container">
+    <div class="stats-grid">
+      <div class="stat-item"><div class="stat-num">15</div><div class="stat-label">深度文章</div></div>
+      <div class="stat-item"><div class="stat-num">10</div><div class="stat-label">视频作品</div></div>
+      <div class="stat-item"><div class="stat-num">3062</div><div class="stat-label">小红书粉丝</div></div>
+      <div class="stat-item"><div class="stat-num">2.2万</div><div class="stat-label">获赞与收藏</div></div>
+      <div class="stat-item"><div class="stat-num">3</div><div class="stat-label">活跃平台</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- 硅星人Pro -->
+<section class="section" id="guixing">
+  <div class="container">
+    <div class="section-header">
+      <div class="platform-tag tag-guixing">📰 硅星人Pro · 微信公众号</div>
+      <h2>硅星人Pro</h2>
+      <p>聚焦硅谷科技与AI前沿的专业媒体，深度AI产品测评与横评</p>
+    </div>
+
+    <!-- 文章 -->
+    <div class="subsection">
+      <div class="subsection-title"><span class="dot dot-purple"></span>AI产品测评文章</div>
+      <div class="cards-grid">
+        <a class="card card-clickable" href="https://news.qq.com/rain/a/20240619A022R500" target="_blank">
+          <div class="card-date">2024-06-19</div>
+          <div class="card-title">6月AI视频大爆发！Runway更新Gen-3模型：效果持平Sora，过两天就能用</div>
+          <div class="card-meta"><span class="badge badge-article">文章</span><span>腾讯新闻</span></div>
+        </a>
+        <a class="card card-clickable" href="https://news.qq.com/rain/a/20240825A01W2E00" target="_blank">
+          <div class="card-date">2024-08-25</div>
+          <div class="card-title">一个默默无闻的文生图模型，直接给DALL·E、Midjourney和FLUX秒了？｜AI横评</div>
+          <div class="card-meta"><span class="badge badge-article">文章</span><span>腾讯新闻</span></div>
+        </a>
+        <a class="card card-clickable" href="https://news.qq.com/rain/a/20240623A0249G00" target="_blank">
+          <div class="card-date">2024-06-23</div>
+          <div class="card-title">百度和阿里的前高管都来卷AI搜索了，Genspark和kFind打得过Perplexity么？</div>
+          <div class="card-meta"><span class="badge badge-article">文章</span><span>腾讯新闻</span></div>
+        </a>
+        <a class="card card-clickable" href="https://news.qq.com/rain/a/20240602A024E800" target="_blank">
+          <div class="card-date">2024-06-02</div>
+          <div class="card-title">互联网大厂AI App大横评：元宝、通义、豆包和文心一言哪家强？</div>
+          <div class="card-meta"><span class="badge badge-article">文章</span><span>腾讯新闻</span></div>
+        </a>
+      </div>
+      <a class="link-btn" href="https://news.qq.com/omn/author/8QMc339d5IMbvDfY5gVx" target="_blank">查看更多文章 →</a>
+    </div>
+
+    <!-- 视频作品 -->
+    <div class="subsection">
+      <div class="subsection-title"><span class="dot dot-orange"></span>🎯 产品测评</div>
+      <div class="cards-grid">
+        <a class="card" href="https://www.bilibili.com/video/BV1cCkaBaES5" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_01.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2026-01</div>
+          <div class="card-title">点外卖一句话搞定？千问这波操作让我惊了！Manus：那我走？</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>3:18</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1YFosYuEwt" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_02.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-03</div>
+          <div class="card-title">苦等Manus邀请码？秒哒已全量开放，文科生5分钟做完一个网站</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>2:44</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV13cDKYNEsU" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_03.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2024-11</div>
+          <div class="card-title">免费高效的AI学习助手——夸克"AI搜题"，实测比o1还好用！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>4:52</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1FcYszvETp" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_04.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-08</div>
+          <div class="card-title">实测2025最佳AI搭子：永不掉线的队友有多爽？</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>3:53</span></div>
+        </a>
+
+      </div>
+    </div>
+
+    <div class="subsection">
+      <div class="subsection-title"><span class="dot dot-green"></span>🏛️ 探展现场</div>
+      <div class="cards-grid">
+        <a class="card" href="https://www.bilibili.com/video/BV1tL8RzdEVq" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_07.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-07</div>
+          <div class="card-title">【WAIC探展】西门子：一句话，让工厂自己动起来！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>4:28</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1478RzsE5W" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_08.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-07</div>
+          <div class="card-title">【WAIC探展】亲手玩未来？MiniMax展区让我差点不想走！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>1:10</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1nN8Jz2E8A" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_09.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-07</div>
+          <div class="card-title">【WAIC探展】深谋科技：意念一动，机器人秒懂你心思！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>1:22</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1HF87zGEiY" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_10.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2025-07</div>
+          <div class="card-title">腾讯竟然把AI全家桶搬进了WAIC展区里！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>1:55</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV1fSUKYCErG" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_11.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2024-11</div>
+          <div class="card-title">百度世界2024大会：AI应用大赏，解锁智能新境界！</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>3:16</span></div>
+        </a>
+        <a class="card" href="https://www.bilibili.com/video/BV19qkCYREWq" target="_blank" style="text-decoration:none;color:inherit;display:block;">
+          <img src="covers/cover_12.jpg" class="card-cover" alt="视频封面">
+          <div class="card-date">2024-12</div>
+          <div class="card-title">沉浸式体验，火山引擎FORCE原动力大会的2000平AI乐园</div>
+          <div class="card-meta"><span class="badge badge-video" style="background:rgba(0,174,236,0.15);color:#00aeec;">B站</span><span>3:52</span></div>
+        </a>
+      </div>
+    </div>
+
+    <p style="text-align:center;color:var(--text3);font-size:.85rem;margin-top:24px;font-style:italic;">B站「硅星人Pro」观看完整视频</p>
+  </div>
+</section>
+
+<!-- 硅星GenAI -->
+<section class="section" id="genai" style="background:var(--bg2)">
+  <div class="container">
+    <div class="section-header">
+      <div class="platform-tag tag-genai">🧠 硅星GenAI · 微信公众号</div>
+      <h2>硅星GenAI</h2>
+      <p>比一部分人更先进入GenAI，专注AI前沿深度分析</p>
+    </div>
+
+    <!-- 精选文章（按时间倒序） -->
+    <div class="cards-grid">
+      <a class="card" href="https://mp.weixin.qq.com/s/nBORe7KSWvgO_Gfqyz2W6Q" target="_blank">
+        <div class="card-date">2025-06-19</div>
+        <div class="card-title">MiniMax Hailuo 02实测：这下可以把牛顿的棺材板焊死了</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span><span>最新</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/qxQOk9PKqANdVQEbEETqgA" target="_blank">
+        <div class="card-date">2025-02-27</div>
+        <div class="card-title">实测万相2.1，全球首个中文文字生成开源模型，吊打Sora了？</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/Q7td8TvX3cWmZD2Jr5xIgQ" target="_blank">
+        <div class="card-date">2026-02-11</div>
+        <div class="card-title">Seedance2.0被忽视之处：它可不只模型强，它做成了个Agent版抖音</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/2rgxgLxQPB2n_6R6hJPvaQ" target="_blank">
+        <div class="card-date">2024-10-09</div>
+        <div class="card-title">面壁小钢炮测评：我用AI鉴宝，在潘家园被店主围攻了！</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/RhgeUlQM4gTtWj7gMcmqpA" target="_blank">
+        <div class="card-date">2024-08-25</div>
+        <div class="card-title">一个默默无闻的文生图模型，直接给 DALL·E、Midjourney 和 FLUX 秒了？</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/43__0X1sOQHGQvfrj4t0KQ" target="_blank">
+        <div class="card-date">2024-08-14</div>
+        <div class="card-title">持平GPT-4o，毒舌属性拉满，Grok-2是吃了一个马斯克吧</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/-pjSJFJ-tzkg-oPxoX1-Cg" target="_blank">
+        <div class="card-date">2024-06-20</div>
+        <div class="card-title">百度和阿里的前高管都来卷AI搜索了，Genspark和kFind打得过Perplexity么？</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/gm3UmLhpz0DLT2U6ke9uZg" target="_blank">
+        <div class="card-date">2024-05-27</div>
+        <div class="card-title">Suno更新V3.5版本，一句话生成一首4分钟的歌曲？</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/Fw_sbZMq9MzfthH8AvgwYw" target="_blank">
+        <div class="card-date">2024-05-26</div>
+        <div class="card-title">用国考题来测试"百小应"和GPT-4o，到底谁能成功上岸？</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/XQ_RbJDt3Zvf1TM3SeuEBQ" target="_blank">
+        <div class="card-date">2024-05-07</div>
+        <div class="card-title">【AI相亲角】今天我们是赛博红娘，解锁你的 AI 灵魂伴侣</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/ltdPmQ0nE_UfE8Uf4g7ROQ" target="_blank">
+        <div class="card-date">2024-04-28</div>
+        <div class="card-title">新模型Vidu直逼Sora，生数科技：还说"中国sora"就太没想象力了</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/J46uBvqdHtBljjds320T3A" target="_blank">
+        <div class="card-date">2024-04-23</div>
+        <div class="card-title">别吹ChatGPT和Claude了，最适合小白的写作AI还得靠国产</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/Qju54w0YTkgmocs7JKFLEg" target="_blank">
+        <div class="card-date">2024-04-17</div>
+        <div class="card-title">AI搜索大乱斗第一题：为什么刘强东直播要用虚拟人？｜AI横评</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/4NelBklaPJWH3unTWH65gw" target="_blank">
+        <div class="card-date">2024-04-10</div>
+        <div class="card-title">"对不起，我错了"，错在刚知道能用 Kimi 来写道歉文案</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+      <a class="card" href="https://mp.weixin.qq.com/s/09kI7oIVOekntBCCvCERMQ" target="_blank">
+        <div class="card-date">2024-03-16</div>
+        <div class="card-title">我问了 Gemini 1.5 Pro 五个问题，找到了初遇ChatGPT的感觉｜AI鲜测</div>
+        <div class="card-meta"><span class="badge badge-wechat">公众号</span></div>
+      </a>
+    </div>
+
+  </div>
+</section>
+
+<!-- 小红书 -->
+<section class="section" id="xiaohongshu">
+  <div class="container">
+    <div class="section-header">
+      <div class="platform-tag tag-xiaohongshu">📕 小红书 · 哆啦AI梦</div>
+      <h2>小红书 · 哆啦AI梦</h2>
+      <p>分享欲爆棚的深度AI爱好者，分享实用AI工具，助力每一位打工人</p>
+    </div>
+
+    <!-- Profile Card -->
+    <div class="xhs-profile">
+      <div class="xhs-avatar">柚</div>
+      <div class="xhs-info">
+        <div class="xhs-name">哆啦AI梦</div>
+        <div class="xhs-desc">分享欲爆棚的深度AI爱好者，分享实用的AI工具，提高工作效率，助力每一位打工人躺平把钱赚</div>
+        <div class="xhs-stats">
+          <span><strong>35</strong> 关注</span>
+          <span><strong>3062</strong> 粉丝</span>
+          <span><strong>2.2万</strong> 获赞与收藏</span>
+        </div>
+      </div>
+      <a class="link-btn" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank" style="margin-top:0">访问小红书主页 →</a>
+    </div>
+
+    <!-- Notes Grid -->
+    <div class="note-grid">
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">用AI搞钱这么容易？钱到手了我才真的信了！</div>
+        <div class="note-likes">❤️ 1976</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">失业了一定要看的AI副业项目！真的超赚！</div>
+        <div class="note-likes">❤️ 680</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">我愿称之为划时代的AI口语外教！</div>
+        <div class="note-likes">❤️ 186</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">AI搞钱也太轻松了吧，轻松月入五位数！</div>
+        <div class="note-likes">❤️ 36</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">用AI定制个人卡通形象，真的太赚啦！</div>
+        <div class="note-likes">❤️ 37</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">5个王炸级AI工具！让你效率翻倍，收入翻番！</div>
+        <div class="note-likes">❤️ 27</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">我把老板开了！因为用AI搞副业真的太好赚</div>
+        <div class="note-likes">❤️ 24</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">怎么没人告诉我北京沙尘暴这么严重啊？</div>
+        <div class="note-likes">❤️ 14</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">三个AI让你也可以不上班！</div>
+        <div class="note-likes">❤️ 12</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">无限逼近Sora的国产AI天花板Vidu</div>
+        <div class="note-likes">❤️ 9</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">微软搅桌：都别活了！人均一个全能AI助理</div>
+        <div class="note-likes">❤️ 8</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">五一反向旅行AI逃离人海计划🔥超冷门</div>
+        <div class="note-likes">❤️ 7</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">90%的人都没找对AI做PPT的工具！避雷这三款</div>
+        <div class="note-likes">❤️ 6</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">我很🩷竟然没早点发现这个宝藏AI神器！</div>
+        <div class="note-likes">❤️ 6</div>
+      </a>
+      <a class="note-card" href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">
+        <div class="note-title">今年真的是AI元年！想转行、搞💰的必看</div>
+        <div class="note-likes">❤️ 4</div>
+      </a>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer class="footer">
+  <div class="container">
+    <div class="footer-links">
+      <a href="https://news.qq.com/omn/author/8QMc339d5IMbvDfY5gVx" target="_blank">腾讯新闻</a>
+      <a href="https://space.bilibili.com/669708183" target="_blank">B站</a>
+      <a href="https://www.xiaohongshu.com/user/profile/617c0c84000000001f03c847" target="_blank">小红书</a>
+    </div>
+    <div class="footer-copy">© 2024-2026 丸丸柚贝 · All works belong to their respective platforms</div>
+  </div>
+</footer>
+
+<!-- Scroll Top -->
+<button class="scroll-top" id="scrollTop" aria-label="回到顶部">↑</button>
+
+<script>
+// ============ NAV SCROLL ============
+const nav = document.getElementById('nav');
+const scrollTop = document.getElementById('scrollTop');
+window.addEventListener('scroll', () => {
+  nav.classList.toggle('scrolled', window.scrollY > 40);
+  scrollTop.classList.toggle('visible', window.scrollY > 500);
+});
+scrollTop.addEventListener('click', () => {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+// ============ MOBILE NAV ============
+const navToggle = document.getElementById('navToggle');
+const navLinks = document.getElementById('navLinks');
+navToggle.addEventListener('click', () => {
+  navLinks.classList.toggle('open');
+  navToggle.textContent = navLinks.classList.contains('open') ? '✕' : '☰';
+});
+navLinks.querySelectorAll('a').forEach(link => {
+  link.addEventListener('click', () => {
+    navLinks.classList.remove('open');
+    navToggle.textContent = '☰';
+  });
+});
+
+// ============ ACTIVE NAV LINK ============
+const sections = document.querySelectorAll('.section, .hero');
+const navLinksArr = document.querySelectorAll('.nav-links a');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      navLinksArr.forEach(link => {
+        link.classList.toggle('active', link.getAttribute('href') === '#' + entry.target.id);
+      });
+    }
+  });
+}, { threshold: 0.3, rootMargin: '-60px 0px 0px 0px' });
+sections.forEach(section => observer.observe(section));
+
+// ============ STAGGER ANIMATION ============
+const animObserver = new IntersectionObserver((entries) => {
+  entries.forEach(entry => {
+    if (entry.isIntersecting) {
+      entry.target.style.opacity = '1';
+      entry.target.style.transform = 'translateY(0)';
+      animObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -40px 0px' });
+
+document.querySelectorAll('.card, .note-card').forEach((el, i) => {
+  el.style.opacity = '0';
+  el.style.transform = 'translateY(20px)';
+  el.style.transition = `opacity .5s ${i % 6 * 0.07}s, transform .5s ${i % 6 * 0.07}s`;
+  animObserver.observe(el);
+});
+</script>
+</body>
+</html>
