@@ -1,0 +1,2245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>京郊露营地 - 北京露营推荐</title>
+    <style>
+        :root {
+            --green: #4a7c59;
+            --green-dark: #2d5a3f;
+            --green-light: #e8f5e9;
+            --green-mid: #6b9b76;
+            --wood: #c4a882;
+            --wood-light: #f5efe6;
+            --wood-dark: #a68b6a;
+            --white: #ffffff;
+            --text: #2c3e2d;
+            --text-light: #6b7d6d;
+            --text-lighter: #95a695;
+            --border: #e0e8e0;
+            --border-light: #f0f4f0;
+            --shadow-sm: 0 1px 3px rgba(0, 0, 0, 0.06);
+            --shadow: 0 2px 12px rgba(0, 0, 0, 0.08);
+            --shadow-md: 0 4px 20px rgba(0, 0, 0, 0.12);
+            --shadow-lg: 0 8px 32px rgba(0, 0, 0, 0.16);
+            --radius-xs: 6px;
+            --radius-sm: 10px;
+            --radius: 14px;
+            --radius-lg: 18px;
+            --radius-xl: 22px;
+            --transition: 0.25s cubic-bezier(0.4, 0, 0.2, 1);
+            --transition-fast: 0.15s cubic-bezier(0.4, 0, 0.2, 1);
+            --max-width: 480px;
+            --bottom-nav-height: 68px;
+            --header-height: 52px;
+            --safe-bottom: env(safe-area-inset-bottom, 0px);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            -webkit-tap-highlight-color: transparent;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif;
+            background: #f5f3ef;
+            color: var(--text);
+            line-height: 1.6;
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            user-select: none;
+            -webkit-user-select: none;
+            overflow-x: hidden;
+        }
+
+        #app {
+            width: 100%;
+            max-width: var(--max-width);
+            min-height: 100vh;
+            background: #faf9f7;
+            position: relative;
+            overflow-x: hidden;
+            box-shadow: var(--shadow-lg);
+        }
+
+        @media (min-width: 769px) {
+            #app {
+                border-radius: 0;
+                margin: 0 auto;
+                min-height: 100vh;
+                border-left: 1px solid var(--border-light);
+                border-right: 1px solid var(--border-light);
+            }
+            body {
+                background: #eae7e2;
+            }
+        }
+
+        /* ============ 页面容器 ============ */
+        .page {
+            display: none;
+            flex-direction: column;
+            min-height: 100vh;
+            animation: fadeSlideIn 0.3s ease-out;
+            padding-bottom: calc(var(--bottom-nav-height) + var(--safe-bottom) + 8px);
+        }
+        .page.active {
+            display: flex;
+        }
+        .page-detail {
+            padding-bottom: 24px;
+            z-index: 10;
+            position: fixed;
+            top: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: var(--max-width);
+            height: 100vh;
+            overflow-y: auto;
+            background: #faf9f7;
+            padding-bottom: 32px;
+        }
+        @media (min-width: 769px) {
+            .page-detail {
+                border-left: 1px solid var(--border-light);
+                border-right: 1px solid var(--border-light);
+            }
+        }
+
+        @keyframes fadeSlideIn {
+            from {
+                opacity: 0;
+                transform: translateY(8px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+        @keyframes heartBump {
+            0% {
+                transform: scale(1);
+            }
+            30% {
+                transform: scale(1.35);
+            }
+            60% {
+                transform: scale(0.9);
+            }
+            100% {
+                transform: scale(1);
+            }
+        }
+        @keyframes pulse {
+            0%,
+            100% {
+                opacity: 1;
+            }
+            50% {
+                opacity: 0.5;
+            }
+        }
+        @keyframes shimmer {
+            0% {
+                background-position: -200px 0;
+            }
+            100% {
+                background-position: 200px 0;
+            }
+        }
+        @keyframes toastIn {
+            from {
+                opacity: 0;
+                transform: translateY(20px) scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+        @keyframes toastOut {
+            from {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+            to {
+                opacity: 0;
+                transform: translateY(-10px) scale(0.9);
+            }
+        }
+
+        /* ============ 顶部导航栏 ============ */
+        .nav-header {
+            display: flex;
+            align-items: center;
+            padding: 12px 16px;
+            gap: 12px;
+            background: #faf9f7;
+            position: sticky;
+            top: 0;
+            z-index: 20;
+            border-bottom: 1px solid transparent;
+            transition: all var(--transition);
+        }
+        .nav-header.scrolled {
+            border-bottom-color: var(--border-light);
+            box-shadow: var(--shadow-sm);
+            background: rgba(250, 249, 247, 0.92);
+            backdrop-filter: blur(12px);
+            -webkit-backdrop-filter: blur(12px);
+        }
+        .nav-header .logo {
+            font-size: 1.25rem;
+            font-weight: 700;
+            color: var(--green-dark);
+            letter-spacing: -0.02em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+            white-space: nowrap;
+        }
+        .nav-header .logo .icon {
+            width: 34px;
+            height: 34px;
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.1rem;
+            color: #fff;
+            flex-shrink: 0;
+        }
+        .nav-header .subtitle {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            font-weight: 400;
+            margin-left: 2px;
+        }
+        .nav-header .spacer {
+            flex: 1;
+        }
+        .btn-back {
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            border: none;
+            background: var(--white);
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            flex-shrink: 0;
+        }
+        .btn-back:hover {
+            background: var(--green-light);
+            transform: scale(1.04);
+        }
+        .btn-back:active {
+            transform: scale(0.94);
+            background: #dcefdf;
+        }
+
+        /* ============ 底部导航 ============ */
+        .bottom-nav {
+            position: fixed;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100%;
+            max-width: var(--max-width);
+            height: calc(var(--bottom-nav-height) + var(--safe-bottom));
+            padding-bottom: var(--safe-bottom);
+            background: rgba(255, 255, 255, 0.94);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border-top: 1px solid var(--border-light);
+            display: flex;
+            align-items: center;
+            justify-content: space-around;
+            z-index: 30;
+            box-shadow: 0 -2px 16px rgba(0, 0, 0, 0.04);
+        }
+        .bottom-nav .nav-item {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 3px;
+            cursor: pointer;
+            padding: 8px 16px;
+            border-radius: 20px;
+            transition: all var(--transition-fast);
+            color: var(--text-lighter);
+            font-size: 0.7rem;
+            font-weight: 500;
+            letter-spacing: 0.02em;
+            border: none;
+            background: transparent;
+            -webkit-tap-highlight-color: transparent;
+            position: relative;
+        }
+        .bottom-nav .nav-item .nav-icon {
+            font-size: 1.35rem;
+            transition: all var(--transition-fast);
+            position: relative;
+        }
+        .bottom-nav .nav-item.active {
+            color: var(--green-dark);
+            font-weight: 600;
+        }
+        .bottom-nav .nav-item.active .nav-icon {
+            transform: translateY(-1px);
+        }
+        .bottom-nav .nav-item.active::after {
+            content: '';
+            position: absolute;
+            top: 2px;
+            width: 20px;
+            height: 3px;
+            background: var(--green);
+            border-radius: 3px;
+        }
+        .bottom-nav .nav-item:active {
+            transform: scale(0.93);
+        }
+        .bottom-nav .nav-badge {
+            position: absolute;
+            top: -2px;
+            right: -6px;
+            width: 18px;
+            height: 18px;
+            background: #e85d5d;
+            color: #fff;
+            border-radius: 50%;
+            font-size: 0.65rem;
+            font-weight: 700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border: 2px solid #fff;
+            transition: all var(--transition-fast);
+        }
+        .bottom-nav .nav-badge:empty {
+            display: none;
+        }
+
+        /* ============ 轮播图 ============ */
+        .carousel-section {
+            position: relative;
+            margin: 0 14px 6px;
+            border-radius: var(--radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            aspect-ratio: 16/10;
+            background: #e8e5e0;
+            cursor: grab;
+            -webkit-user-select: none;
+        }
+        .carousel-section:active {
+            cursor: grabbing;
+        }
+        .carousel-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.45s cubic-bezier(0.25, 0.1, 0.25, 1);
+            will-change: transform;
+        }
+        .carousel-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            flex-shrink: 0;
+        }
+        .carousel-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            pointer-events: none;
+        }
+        .carousel-slide .slide-overlay {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            padding: 28px 18px 16px;
+            background: linear-gradient(transparent, rgba(0, 0, 0, 0.55));
+            color: #fff;
+        }
+        .carousel-slide .slide-title {
+            font-size: 1.25rem;
+            font-weight: 700;
+            letter-spacing: -0.01em;
+            text-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+        }
+        .carousel-slide .slide-sub {
+            font-size: 0.8rem;
+            opacity: 0.9;
+            margin-top: 2px;
+            text-shadow: 0 1px 2px rgba(0, 0, 0, 0.3);
+        }
+        .carousel-dots {
+            position: absolute;
+            bottom: 10px;
+            right: 14px;
+            display: flex;
+            gap: 6px;
+            z-index: 5;
+        }
+        .carousel-dot {
+            width: 7px;
+            height: 7px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.55);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .carousel-dot.active {
+            background: #fff;
+            width: 20px;
+            border-radius: 7px;
+            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.2);
+        }
+        .carousel-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.85);
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 5;
+            box-shadow: var(--shadow);
+            transition: all var(--transition-fast);
+            color: var(--text);
+            opacity: 0;
+        }
+        .carousel-section:hover .carousel-arrow {
+            opacity: 1;
+        }
+        .carousel-arrow:active {
+            transform: translateY(-50%) scale(0.9);
+            background: #fff;
+        }
+        .carousel-arrow.prev {
+            left: 8px;
+        }
+        .carousel-arrow.next {
+            right: 8px;
+        }
+        @media (max-width: 768px) {
+            .carousel-arrow {
+                opacity: 0;
+                width: 28px;
+                height: 28px;
+                font-size: 0.85rem;
+            }
+            .carousel-section {
+                margin: 0 10px 4px;
+                border-radius: var(--radius);
+                aspect-ratio: 16/10;
+            }
+        }
+
+        /* ============ 分区标题 ============ */
+        .section-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 18px 16px 8px;
+        }
+        .section-header .section-title {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+            display: flex;
+            align-items: center;
+            gap: 7px;
+        }
+        .section-header .section-title .dot {
+            width: 8px;
+            height: 8px;
+            background: var(--green);
+            border-radius: 50%;
+            flex-shrink: 0;
+        }
+        .section-header .filter-active-tag {
+            font-size: 0.75rem;
+            color: var(--green);
+            background: var(--green-light);
+            padding: 4px 10px;
+            border-radius: 20px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all var(--transition-fast);
+        }
+        .section-header .filter-active-tag:hover {
+            background: #d0e8d5;
+        }
+        .section-header .filter-active-tag:active {
+            transform: scale(0.94);
+        }
+
+        /* ============ 分类导航 ============ */
+        .category-nav {
+            display: flex;
+            gap: 10px;
+            padding: 4px 16px 10px;
+            overflow-x: auto;
+            scrollbar-width: none;
+            -ms-overflow-style: none;
+            scroll-behavior: smooth;
+            flex-wrap: nowrap;
+        }
+        .category-nav::-webkit-scrollbar {
+            display: none;
+        }
+        .category-chip {
+            flex-shrink: 0;
+            padding: 10px 16px;
+            border-radius: 24px;
+            background: var(--white);
+            border: 1.5px solid var(--border);
+            cursor: pointer;
+            font-size: 0.82rem;
+            font-weight: 500;
+            color: var(--text-light);
+            transition: all var(--transition-fast);
+            white-space: nowrap;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            box-shadow: var(--shadow-sm);
+            -webkit-tap-highlight-color: transparent;
+        }
+        .category-chip .chip-emoji {
+            font-size: 1.1rem;
+        }
+        .category-chip:hover {
+            border-color: var(--green-mid);
+            color: var(--green-dark);
+            box-shadow: var(--shadow);
+        }
+        .category-chip.active {
+            background: var(--green);
+            color: #fff;
+            border-color: var(--green);
+            box-shadow: 0 4px 14px rgba(74, 124, 89, 0.3);
+            font-weight: 600;
+        }
+        .category-chip:active {
+            transform: scale(0.94);
+        }
+
+        /* ============ 营地卡片 ============ */
+        .campground-list {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            padding: 6px 14px 16px;
+        }
+        .camp-card {
+            background: var(--white);
+            border-radius: var(--radius);
+            overflow: hidden;
+            box-shadow: var(--shadow-sm);
+            cursor: pointer;
+            transition: all var(--transition);
+            display: flex;
+            flex-direction: column;
+            border: 1px solid transparent;
+            position: relative;
+            -webkit-tap-highlight-color: transparent;
+        }
+        .camp-card:hover {
+            box-shadow: var(--shadow-md);
+            transform: translateY(-2px);
+            border-color: var(--border-light);
+        }
+        .camp-card:active {
+            transform: scale(0.985);
+            box-shadow: var(--shadow-sm);
+        }
+        .camp-card .card-img-wrap {
+            position: relative;
+            aspect-ratio: 16/9;
+            overflow: hidden;
+            background: #e8e5e0;
+        }
+        .camp-card .card-img-wrap img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+            transition: transform 0.4s ease;
+        }
+        .camp-card:hover .card-img-wrap img {
+            transform: scale(1.04);
+        }
+        .camp-card .card-fav-btn {
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 34px;
+            height: 34px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            border: none;
+            cursor: pointer;
+            font-size: 1.1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            z-index: 3;
+            box-shadow: var(--shadow-sm);
+            transition: all var(--transition-fast);
+            color: #bbb;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+        }
+        .camp-card .card-fav-btn.favorited {
+            color: #e85d5d;
+            animation: heartBump 0.4s ease-out;
+        }
+        .camp-card .card-fav-btn:active {
+            transform: scale(0.85);
+        }
+        .camp-card .card-tags {
+            position: absolute;
+            top: 10px;
+            left: 10px;
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+            z-index: 3;
+        }
+        .camp-card .card-tag {
+            font-size: 0.68rem;
+            padding: 3px 8px;
+            border-radius: 12px;
+            background: rgba(0, 0, 0, 0.5);
+            color: #fff;
+            font-weight: 500;
+            backdrop-filter: blur(4px);
+            -webkit-backdrop-filter: blur(4px);
+            letter-spacing: 0.02em;
+        }
+        .camp-card .card-body {
+            padding: 12px 14px 14px;
+        }
+        .camp-card .card-name {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+        .camp-card .card-location {
+            font-size: 0.78rem;
+            color: var(--text-light);
+            margin-top: 2px;
+            display: flex;
+            align-items: center;
+            gap: 4px;
+        }
+        .camp-card .card-features {
+            display: flex;
+            gap: 6px;
+            margin-top: 8px;
+            flex-wrap: wrap;
+        }
+        .camp-card .card-feature {
+            font-size: 0.7rem;
+            padding: 4px 9px;
+            border-radius: 14px;
+            background: var(--green-light);
+            color: var(--green-dark);
+            font-weight: 500;
+            letter-spacing: 0.01em;
+        }
+        .camp-card .card-feature.highlight {
+            background: #fff3e0;
+            color: #c77800;
+        }
+        .empty-state {
+            text-align: center;
+            padding: 40px 20px;
+            color: var(--text-lighter);
+        }
+        .empty-state .empty-icon {
+            font-size: 3.5rem;
+            display: block;
+            margin-bottom: 12px;
+        }
+        .empty-state .empty-text {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+        .empty-state .empty-sub {
+            font-size: 0.78rem;
+            margin-top: 4px;
+        }
+
+        /* ============ 详情页 ============ */
+        .detail-gallery {
+            position: relative;
+            aspect-ratio: 16/10;
+            overflow: hidden;
+            background: #e0ddd8;
+            cursor: grab;
+        }
+        .detail-gallery:active {
+            cursor: grabbing;
+        }
+        .detail-gallery .gallery-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.35s ease-out;
+            will-change: transform;
+        }
+        .detail-gallery .gallery-slide {
+            min-width: 100%;
+            height: 100%;
+            flex-shrink: 0;
+        }
+        .detail-gallery .gallery-slide img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            pointer-events: none;
+        }
+        .detail-gallery .gallery-dots {
+            position: absolute;
+            bottom: 12px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 5px;
+            z-index: 3;
+        }
+        .detail-gallery .gallery-dot {
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            transition: all var(--transition);
+            cursor: pointer;
+        }
+        .detail-gallery .gallery-dot.active {
+            background: #fff;
+            width: 18px;
+            border-radius: 6px;
+        }
+        .detail-gallery .gallery-arrow {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.8);
+            border: none;
+            cursor: pointer;
+            font-size: 0.9rem;
+            z-index: 3;
+            box-shadow: var(--shadow);
+            transition: all var(--transition-fast);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text);
+        }
+        .detail-gallery .gallery-arrow:active {
+            transform: translateY(-50%) scale(0.88);
+        }
+        .detail-gallery .gallery-arrow.prev {
+            left: 8px;
+        }
+        .detail-gallery .gallery-arrow.next {
+            right: 8px;
+        }
+        .detail-content {
+            padding: 14px 16px;
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+        }
+        .detail-header-row {
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 12px;
+        }
+        .detail-header-row .detail-name {
+            font-size: 1.3rem;
+            font-weight: 700;
+            color: var(--text);
+            letter-spacing: -0.02em;
+            flex: 1;
+        }
+        .detail-header-row .detail-location {
+            font-size: 0.82rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .detail-fav-btn-large {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background: var(--white);
+            border: 2px solid var(--border);
+            cursor: pointer;
+            font-size: 1.3rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            transition: all var(--transition-fast);
+            color: #bbb;
+            box-shadow: var(--shadow-sm);
+        }
+        .detail-fav-btn-large.favorited {
+            color: #e85d5d;
+            border-color: #fcc;
+            background: #fff5f5;
+            animation: heartBump 0.45s ease-out;
+        }
+        .detail-fav-btn-large:active {
+            transform: scale(0.85);
+        }
+        .detail-tags-row {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .detail-tag {
+            padding: 6px 14px;
+            border-radius: 20px;
+            font-size: 0.78rem;
+            font-weight: 500;
+            background: var(--green-light);
+            color: var(--green-dark);
+            letter-spacing: 0.01em;
+        }
+        .detail-tag.people-tag {
+            background: #eef4ff;
+            color: #3b5998;
+        }
+        .detail-section {
+            background: var(--white);
+            border-radius: var(--radius);
+            padding: 16px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+        .detail-section .section-label {
+            font-size: 0.85rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: -0.01em;
+        }
+        .detail-section .section-label .label-icon {
+            font-size: 1.1rem;
+        }
+        .feature-chips {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+        .feature-chip {
+            padding: 7px 13px;
+            border-radius: 20px;
+            font-size: 0.76rem;
+            font-weight: 500;
+            background: #f9f7f3;
+            border: 1px solid var(--border);
+            color: var(--text);
+            display: flex;
+            align-items: center;
+            gap: 4px;
+            letter-spacing: 0.01em;
+        }
+        .feature-chip.available {
+            background: #edf7ed;
+            border-color: #c8e0c8;
+            color: var(--green-dark);
+        }
+        .feature-chip.unavailable {
+            background: #fdf5f5;
+            border-color: #f0d0d0;
+            color: #a06060;
+            text-decoration: line-through;
+            text-decoration-color: #d0a0a0;
+            text-decoration-thickness: 1px;
+        }
+        /* 时间轴 */
+        .timeline {
+            position: relative;
+            padding-left: 24px;
+            border-left: 2px solid var(--green-light);
+            margin-left: 8px;
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 14px;
+            padding-left: 16px;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-item::before {
+            content: '';
+            position: absolute;
+            left: -30px;
+            top: 4px;
+            width: 12px;
+            height: 12px;
+            background: var(--green);
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 0 0 3px var(--green-light);
+        }
+        .timeline-item .tl-time {
+            font-size: 0.7rem;
+            color: var(--green);
+            font-weight: 600;
+            letter-spacing: 0.03em;
+        }
+        .timeline-item .tl-desc {
+            font-size: 0.85rem;
+            color: var(--text);
+            margin-top: 1px;
+            font-weight: 500;
+        }
+        /* 装备清单 */
+        .equipment-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+        .equipment-category {
+            background: #faf9f7;
+            border-radius: var(--radius-sm);
+            padding: 12px 14px;
+            border: 1px solid var(--border-light);
+        }
+        .equipment-category .eq-cat-title {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 6px;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+        }
+        .equipment-category .eq-cat-title .badge {
+            font-size: 0.65rem;
+            padding: 2px 8px;
+            border-radius: 10px;
+            font-weight: 600;
+        }
+        .badge.must {
+            background: #ffe8e8;
+            color: #c0392b;
+        }
+        .badge.suggest {
+            background: #fff8e1;
+            color: #b8860b;
+        }
+        .badge.rent {
+            background: #e8f0ff;
+            color: #2c5fa1;
+        }
+        .equipment-category ul {
+            list-style: none;
+            display: flex;
+            flex-wrap: wrap;
+            gap: 6px;
+        }
+        .equipment-category ul li {
+            font-size: 0.76rem;
+            color: var(--text-light);
+            padding: 4px 10px;
+            background: #fff;
+            border-radius: 14px;
+            border: 1px solid var(--border);
+            letter-spacing: 0.01em;
+        }
+        /* 最佳季节 */
+        .season-months {
+            display: flex;
+            gap: 4px;
+            flex-wrap: wrap;
+        }
+        .season-month {
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.7rem;
+            font-weight: 600;
+            background: #f0f0f0;
+            color: #bbb;
+            transition: all var(--transition-fast);
+            cursor: default;
+        }
+        .season-month.good {
+            background: #d4edda;
+            color: var(--green-dark);
+            font-weight: 700;
+            box-shadow: 0 2px 6px rgba(74, 124, 89, 0.2);
+        }
+        .season-month.best {
+            background: var(--green);
+            color: #fff;
+            font-weight: 700;
+            box-shadow: 0 3px 10px rgba(74, 124, 89, 0.35);
+            transform: scale(1.06);
+            border-radius: 12px;
+        }
+        .season-note {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 8px;
+            line-height: 1.5;
+        }
+
+        /* ============ 个人中心 ============ */
+        .profile-header-card {
+            margin: 12px 14px;
+            background: linear-gradient(135deg, #f0f7f2, #e8f0ea);
+            border-radius: var(--radius-lg);
+            padding: 20px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: var(--shadow-sm);
+            border: 1px solid var(--border-light);
+        }
+        .profile-avatar {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--green), var(--green-dark));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.6rem;
+            color: #fff;
+            flex-shrink: 0;
+            box-shadow: 0 4px 14px rgba(74, 124, 89, 0.3);
+        }
+        .profile-info .profile-name {
+            font-weight: 700;
+            font-size: 1.05rem;
+            color: var(--text);
+            letter-spacing: -0.01em;
+        }
+        .profile-info .profile-sub {
+            font-size: 0.75rem;
+            color: var(--text-light);
+            margin-top: 2px;
+        }
+        .profile-stats {
+            display: flex;
+            gap: 16px;
+            margin-top: 6px;
+        }
+        .profile-stat {
+            font-size: 0.72rem;
+            color: var(--text-light);
+            font-weight: 500;
+        }
+        .profile-stat strong {
+            color: var(--green-dark);
+            font-size: 0.9rem;
+        }
+        .collection-section {
+            padding: 4px 14px 16px;
+        }
+        .collection-section .section-label {
+            font-size: 1rem;
+            font-weight: 700;
+            color: var(--text);
+            margin-bottom: 10px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            letter-spacing: -0.01em;
+        }
+
+        /* ============ Toast ============ */
+        .toast {
+            position: fixed;
+            bottom: 100px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #333;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 24px;
+            font-size: 0.82rem;
+            font-weight: 500;
+            z-index: 100;
+            pointer-events: none;
+            animation: toastIn 0.3s ease-out;
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.25);
+            letter-spacing: 0.02em;
+        }
+        .toast.leaving {
+            animation: toastOut 0.25s ease-in forwards;
+        }
+
+        /* ============ 骨架屏 ============ */
+        .skeleton {
+            background: linear-gradient(90deg, #eee 25%, #f5f5f5 50%, #eee 75%);
+            background-size: 200px 100%;
+            animation: shimmer 1.5s infinite;
+            border-radius: var(--radius-xs);
+        }
+
+        /* ============ 响应式微调 ============ */
+        @media (max-width: 380px) {
+            .category-chip {
+                padding: 8px 12px;
+                font-size: 0.74rem;
+            }
+            .camp-card .card-name {
+                font-size: 0.9rem;
+            }
+            .detail-header-row .detail-name {
+                font-size: 1.15rem;
+            }
+            .carousel-section {
+                margin: 0 6px 4px;
+                border-radius: var(--radius);
+            }
+            .campground-list {
+                padding: 6px 8px 16px;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div id="app">
+        <!-- ==================== 首页 ==================== -->
+        <div class="page active" id="page-home">
+            <div class="nav-header" id="home-header">
+                <div class="logo">
+                    <div class="icon">⛺</div>
+                    <span>京郊露营地</span>
+                </div>
+                <span class="subtitle">发现自然之美</span>
+                <div class="spacer"></div>
+            </div>
+
+            <!-- 轮播图 -->
+            <div class="carousel-section" id="hero-carousel">
+                <div class="carousel-track" id="carousel-track"></div>
+                <div class="carousel-dots" id="carousel-dots"></div>
+                <button class="carousel-arrow prev" id="carousel-prev" aria-label="上一张">◂</button>
+                <button class="carousel-arrow next" id="carousel-next" aria-label="下一张">▸</button>
+            </div>
+
+            <!-- 分区标题 -->
+            <div class="section-header">
+                <span class="section-title"><span class="dot"></span>按特色分类</span>
+            </div>
+
+            <!-- 分类导航 -->
+            <div class="category-nav" id="category-nav">
+                <button class="category-chip active" data-category="all">
+                    <span class="chip-emoji">🌟</span>全部推荐
+                </button>
+                <button class="category-chip" data-category="亲子露营">
+                    <span class="chip-emoji">👨‍👩‍👧</span>亲子露营
+                </button>
+                <button class="category-chip" data-category="观星胜地">
+                    <span class="chip-emoji">⭐</span>观星胜地
+                </button>
+                <button class="category-chip" data-category="篝火派对">
+                    <span class="chip-emoji">🔥</span>篝火派对
+                </button>
+                <button class="category-chip" data-category="水岸营地">
+                    <span class="chip-emoji">💧</span>水岸营地
+                </button>
+            </div>
+
+            <!-- 分区标题 -->
+            <div class="section-header" id="list-section-header">
+                <span class="section-title"><span class="dot"></span><span id="list-title-text">当季精选营地</span></span>
+                <span class="filter-active-tag" id="clear-filter" style="display:none;">✕ 清除筛选</span>
+            </div>
+
+            <!-- 营地列表 -->
+            <div class="campground-list" id="campground-list"></div>
+        </div>
+
+        <!-- ==================== 详情页 ==================== -->
+        <div class="page-detail" id="page-detail" style="display:none;">
+            <div class="nav-header" id="detail-header" style="position:sticky;top:0;z-index:20;">
+                <button class="btn-back" id="btn-detail-back" aria-label="返回">←</button>
+                <span style="font-weight:600;font-size:0.95rem;color:var(--text);">营地详情</span>
+                <div class="spacer"></div>
+            </div>
+            <div class="detail-gallery" id="detail-gallery">
+                <div class="gallery-track" id="gallery-track"></div>
+                <div class="gallery-dots" id="gallery-dots"></div>
+                <button class="gallery-arrow prev" id="gallery-prev">◂</button>
+                <button class="gallery-arrow next" id="gallery-next">▸</button>
+            </div>
+            <div class="detail-content" id="detail-content"></div>
+        </div>
+
+        <!-- ==================== 个人中心页 ==================== -->
+        <div class="page" id="page-profile">
+            <div class="nav-header" id="profile-header">
+                <div class="logo">
+                    <div class="icon">⛺</div>
+                    <span>个人中心</span>
+                </div>
+                <div class="spacer"></div>
+            </div>
+            <div class="profile-header-card">
+                <div class="profile-avatar">🏕️</div>
+                <div class="profile-info">
+                    <div class="profile-name">露营爱好者</div>
+                    <div class="profile-sub">探索京郊，享受自然</div>
+                    <div class="profile-stats">
+                        <span class="profile-stat">收藏 <strong id="profile-fav-count">0</strong> 个营地</span>
+                    </div>
+                </div>
+            </div>
+            <div class="collection-section">
+                <div class="section-label">❤️ 我的收藏</div>
+                <div class="campground-list" id="favorites-list"></div>
+                <div class="empty-state" id="favorites-empty" style="display:none;">
+                    <span class="empty-icon">📭</span>
+                    <span class="empty-text">还没有收藏任何营地</span>
+                    <span class="empty-sub">去首页发现你心仪的露营地吧</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- ==================== 底部导航 ==================== -->
+        <nav class="bottom-nav">
+            <button class="nav-item active" data-page="home" id="nav-home">
+                <span class="nav-icon">🏠</span>
+                <span>首页</span>
+            </button>
+            <button class="nav-item" data-page="profile" id="nav-profile">
+                <span class="nav-icon" style="position:relative;">
+                    👤
+                    <span class="nav-badge" id="nav-fav-badge" style="display:none;"></span>
+                </span>
+                <span>我的</span>
+            </button>
+        </nav>
+
+        <!-- Toast -->
+        <div class="toast" id="toast" style="display:none;"></div>
+    </div>
+
+    <script>
+        (function() {
+            // ==================== 数据定义 ====================
+            const campgrounds = [{
+                id: 1,
+                name: '海坨山谷',
+                location: '延庆区·海坨山',
+                description: '高山草甸上的星空营地，海拔1200米，视野开阔，是北京周边最负盛名的观星露营胜地。夏日清凉避暑，秋日云海翻涌。',
+                images: [
+                    'https://picsum.photos/seed/haituo1/800/500',
+                    'https://picsum.photos/seed/haituo2/800/500',
+                    'https://picsum.photos/seed/haituo3/800/500',
+                    'https://picsum.photos/seed/haituo4/800/500',
+                ],
+                categories: ['观星胜地'],
+                suitableFor: ['情侣', '摄影爱好者', '资深露营者'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: false },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: false },
+                    { name: '手机信号弱', available: true, note: '部分区域无信号' },
+                ],
+                timeline: [
+                    { time: '08:00', desc: '从市区出发，沿京藏高速前往延庆' },
+                    { time: '10:30', desc: '抵达海坨山谷，办理入营手续' },
+                    { time: '11:30', desc: '搭建帐篷，整理营地' },
+                    { time: '12:30', desc: '午餐：自备简餐或营地简餐' },
+                    { time: '14:00', desc: '徒步高山草甸，欣赏山景' },
+                    { time: '17:00', desc: '准备晚餐食材，点燃篝火' },
+                    { time: '19:30', desc: '篝火晚餐，享受山谷夜色' },
+                    { time: '21:00', desc: '观星时间——银河清晰可见' },
+                    { time: '06:30', desc: '晨起看日出云海（次日）' },
+                    { time: '08:00', desc: '早餐，收拾营地' },
+                    { time: '10:00', desc: '拔营，整理装备' },
+                    { time: '11:00', desc: '返程，沿途可游览延庆其他景点' },
+                ],
+                equipment: {
+                    must: ['四季帐篷', '羽绒睡袋(-5°C)', '防潮垫', '头灯', '急救包', '防风外套'],
+                    suggest: ['折叠椅', '折叠桌', '营地灯', '保温杯', '防晒霜', '驱蚊液', '三脚架(拍星空)'],
+                    rent: ['烧烤架', '天幕'],
+                },
+                bestSeasons: [6, 7, 8, 9],
+                seasonNote: '6-9月为最佳露营季，气温适宜，星空清晰。春季(4-5月)草甸初绿但夜间较冷，需备厚睡袋。冬季封山不开放。',
+                isSpringRecommended: false,
+            }, {
+                id: 2,
+                name: '金海湖',
+                location: '平谷区·金海湖畔',
+                description: '京城最大水岸营地之一，湖光山色尽收眼底。傍晚的落日染红湖面，是摄影爱好者的天堂。营地设施完善，适合全家出游。',
+                images: [
+                    'https://picsum.photos/seed/jinhaihu1/800/500',
+                    'https://picsum.photos/seed/jinhaihu2/800/500',
+                    'https://picsum.photos/seed/jinhaihu3/800/500',
+                    'https://picsum.photos/seed/jinhaihu4/800/500',
+                ],
+                categories: ['水岸营地', '亲子露营'],
+                suitableFor: ['亲子', '情侣', '团建', '新手'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: true },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: true },
+                    { name: '湖景日落', available: true },
+                ],
+                timeline: [
+                    { time: '08:30', desc: '从市区出发，经京平高速前往平谷' },
+                    { time: '10:00', desc: '到达金海湖营地，登记入营' },
+                    { time: '11:00', desc: '搭建帐篷，安置装备' },
+                    { time: '12:00', desc: '午餐：可自带或前往附近农家乐' },
+                    { time: '14:00', desc: '湖边漫步、皮划艇体验' },
+                    { time: '17:00', desc: '准备烧烤食材，欣赏湖面落日' },
+                    { time: '18:30', desc: '湖边烧烤晚餐' },
+                    { time: '20:00', desc: '篝火晚会/湖畔夜话' },
+                    { time: '07:00', desc: '清晨湖边散步（次日）' },
+                    { time: '08:30', desc: '早餐时间' },
+                    { time: '10:00', desc: '收拾装备，拔营' },
+                    { time: '11:30', desc: '返程，可顺路游览平谷桃花海' },
+                ],
+                equipment: {
+                    must: ['三季帐篷', '睡袋(0°C)', '防潮垫', '头灯', '急救包'],
+                    suggest: ['折叠椅', '折叠桌', '营地灯', '防晒霜', '泳衣(夏季)', '相机'],
+                    rent: ['帐篷', '睡袋', '烧烤架', '皮划艇', '天幕'],
+                },
+                bestSeasons: [4, 5, 6, 7, 8, 9, 10],
+                seasonNote: '4-10月皆宜，春秋两季最为舒适。夏季可玩水但需注意防晒。4月湖畔桃花盛开，景色绝佳。',
+                isSpringRecommended: true,
+            }, {
+                id: 3,
+                name: '白河湾',
+                location: '怀柔区·白河峡谷',
+                description: '白河蜿蜒穿过峡谷，两岸绿树成荫。这里是北京亲子露营的首选地，浅滩安全，适合孩子戏水，也是烧烤聚会的绝佳场所。',
+                images: [
+                    'https://picsum.photos/seed/baihewan1/800/500',
+                    'https://picsum.photos/seed/baihewan2/800/500',
+                    'https://picsum.photos/seed/baihewan3/800/500',
+                    'https://picsum.photos/seed/baihewan4/800/500',
+                ],
+                categories: ['水岸营地', '亲子露营', '篝火派对'],
+                suitableFor: ['亲子', '新手', '团建', '家庭'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: true },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: true },
+                    { name: '浅滩戏水', available: true },
+                ],
+                timeline: [
+                    { time: '09:00', desc: '从市区出发，沿京承高速前往怀柔' },
+                    { time: '10:30', desc: '抵达白河湾营地' },
+                    { time: '11:00', desc: '搭建帐篷，孩子可在浅滩玩耍' },
+                    { time: '12:30', desc: '午餐：自备野餐或烧烤' },
+                    { time: '14:00', desc: '亲子活动：河边捞小鱼、放风筝' },
+                    { time: '17:00', desc: '全家一起准备烧烤晚餐' },
+                    { time: '18:30', desc: '篝火烧烤派对' },
+                    { time: '20:30', desc: '围炉夜话，烤棉花糖' },
+                    { time: '07:30', desc: '晨起，河边洗漱（次日）' },
+                    { time: '08:30', desc: '早餐' },
+                    { time: '10:00', desc: '收拾营地，检查无痕露营' },
+                    { time: '11:00', desc: '返程' },
+                ],
+                equipment: {
+                    must: ['三季帐篷', '睡袋(5°C)', '防潮垫', '头灯', '急救包', '儿童救生衣'],
+                    suggest: ['折叠椅', '折叠桌', '营地灯', '防晒霜', '驱蚊液', '水枪', '风筝'],
+                    rent: ['帐篷', '睡袋', '烧烤架', '天幕', '儿童沙滩玩具'],
+                },
+                bestSeasons: [5, 6, 7, 8, 9, 10],
+                seasonNote: '5-10月适宜，暑假期间人气最旺。春季(4月底-5月)河水初暖，植被新绿，是错峰出游的好时机。',
+                isSpringRecommended: true,
+            }, {
+                id: 4,
+                name: '日光山谷',
+                location: '密云区·日光山谷景区',
+                description: '综合性轻奢露营地，配套设施完善，适合露营新手和团建活动。山谷环绕，阳光充足，夜晚静谧。提供全装备租赁，拎包即可入住。',
+                images: [
+                    'https://picsum.photos/seed/riguang1/800/500',
+                    'https://picsum.photos/seed/riguang2/800/500',
+                    'https://picsum.photos/seed/riguang3/800/500',
+                    'https://picsum.photos/seed/riguang4/800/500',
+                ],
+                categories: ['亲子露营', '篝火派对'],
+                suitableFor: ['亲子', '团建', '新手', '轻奢体验'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: true },
+                    { name: '宠物友好', available: true },
+                    { name: '全装备租赁', available: true },
+                    { name: 'WiFi覆盖', available: true },
+                ],
+                timeline: [
+                    { time: '09:00', desc: '从市区出发前往密云' },
+                    { time: '10:30', desc: '到达日光山谷，签到入住' },
+                    { time: '11:00', desc: '领取租赁装备，搭建营地' },
+                    { time: '12:00', desc: '午餐：山谷餐厅或自备' },
+                    { time: '14:00', desc: '山谷探索：徒步、采摘、手作体验' },
+                    { time: '17:00', desc: '准备篝火晚餐' },
+                    { time: '19:00', desc: '篝火派对+露天电影' },
+                    { time: '21:30', desc: '观星，享受山谷宁静' },
+                    { time: '07:30', desc: '晨起瑜伽或徒步（次日）' },
+                    { time: '08:30', desc: '山谷早餐' },
+                    { time: '10:30', desc: '归还租赁装备' },
+                    { time: '11:30', desc: '返程' },
+                ],
+                equipment: {
+                    must: ['睡袋(个人卫生)', '头灯', '个人洗漱用品'],
+                    suggest: ['折叠椅', '保温杯', '防晒霜', '驱蚊液', '书籍'],
+                    rent: ['帐篷', '睡袋', '防潮垫', '烧烤架', '天幕', '折叠桌', '全套厨具'],
+                },
+                bestSeasons: [4, 5, 6, 7, 8, 9, 10],
+                seasonNote: '4-10月开放，设施完善适合全年露营新手入门。春季山谷花开，景色宜人。',
+                isSpringRecommended: true,
+            }, {
+                id: 5,
+                name: '十渡仙西山',
+                location: '房山区·十渡风景区',
+                description: '太行山脉中的山水营地，峭壁与溪流相映成趣。篝火派对氛围绝佳，是团建和好友聚会的热门之选。白天攀岩，夜晚篝火，体验感满分。',
+                images: [
+                    'https://picsum.photos/seed/shidu1/800/500',
+                    'https://picsum.photos/seed/shidu2/800/500',
+                    'https://picsum.photos/seed/shidu3/800/500',
+                    'https://picsum.photos/seed/shidu4/800/500',
+                ],
+                categories: ['水岸营地', '篝火派对'],
+                suitableFor: ['团建', '情侣', '新手', '户外爱好者'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: false },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: true },
+                    { name: '篝火氛围', available: true },
+                ],
+                timeline: [
+                    { time: '08:00', desc: '市区出发，经京港澳高速前往房山' },
+                    { time: '10:00', desc: '抵达十渡仙西山营地' },
+                    { time: '11:00', desc: '搭建营地，熟悉环境' },
+                    { time: '12:30', desc: '午餐' },
+                    { time: '14:00', desc: '攀岩体验/峡谷徒步' },
+                    { time: '17:30', desc: '准备篝火和烧烤食材' },
+                    { time: '19:00', desc: '篝火派对开始！' },
+                    { time: '22:00', desc: '围炉夜话，星空下入眠' },
+                    { time: '07:00', desc: '晨起观山景（次日）' },
+                    { time: '08:30', desc: '早餐' },
+                    { time: '10:00', desc: '拔营，整理装备' },
+                    { time: '11:00', desc: '返程，可游览十渡其他景点' },
+                ],
+                equipment: {
+                    must: ['三季帐篷', '睡袋(0°C)', '防潮垫', '头灯', '急救包', '登山鞋'],
+                    suggest: ['折叠椅', '营地灯', '防晒霜', '驱蚊液', '攀岩装备(如有)'],
+                    rent: ['帐篷', '睡袋', '烧烤架', '天幕', '攀岩装备'],
+                },
+                bestSeasons: [4, 5, 6, 7, 8, 9, 10],
+                seasonNote: '4-10月开放，夏季水量充沛更适合玩水。春秋气候宜人，适合徒步攀岩。',
+                isSpringRecommended: false,
+            }, {
+                id: 6,
+                name: '百里山水画廊',
+                location: '延庆区·白河堡峡谷',
+                description: '白河峡谷深处的静谧营地，远离城市光污染，是北京周边最佳的深空观测点之一。营地清静，适合追求极致星空体验的露营爱好者。',
+                images: [
+                    'https://picsum.photos/seed/baili1/800/500',
+                    'https://picsum.photos/seed/baili2/800/500',
+                    'https://picsum.photos/seed/baili3/800/500',
+                    'https://picsum.photos/seed/baili4/800/500',
+                ],
+                categories: ['观星胜地', '水岸营地'],
+                suitableFor: ['摄影爱好者', '情侣', '资深露营者'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: false },
+                    { name: '有淋浴', available: false },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: false },
+                    { name: '极致星空', available: true },
+                ],
+                timeline: [
+                    { time: '07:30', desc: '清晨出发，避开拥堵' },
+                    { time: '10:00', desc: '抵达百里山水画廊营地' },
+                    { time: '11:00', desc: '搭建帐篷，整理野营装备' },
+                    { time: '12:30', desc: '午餐：自备干粮' },
+                    { time: '14:00', desc: '峡谷徒步，探索白河源头' },
+                    { time: '17:00', desc: '准备晚餐，点燃营火' },
+                    { time: '19:30', desc: '晚餐时间' },
+                    { time: '21:00', desc: '架设三脚架，开始星空摄影' },
+                    { time: '23:00', desc: '银河最佳观测时段' },
+                    { time: '06:00', desc: '晨起拍日出（次日）' },
+                    { time: '08:00', desc: '简易早餐' },
+                    { time: '09:30', desc: '拔营，执行无痕露营' },
+                    { time: '10:30', desc: '返程' },
+                ],
+                equipment: {
+                    must: ['四季帐篷', '羽绒睡袋(-5°C)', '防潮垫', '头灯', '急救包', '三脚架', '相机'],
+                    suggest: ['折叠椅', '营地灯(红光)', '保温杯', '防晒霜', '充电宝', '星图App'],
+                    rent: [],
+                },
+                bestSeasons: [6, 7, 8, 9],
+                seasonNote: '6-9月为最佳，银河清晰可见。需自备全部装备，营地较为原始。春秋夜间温度低，务必带足保暖装备。',
+                isSpringRecommended: false,
+            }, {
+                id: 7,
+                name: '蟒山营地',
+                location: '昌平区·蟒山国家森林公园',
+                description: '距市区最近的森林露营地之一，交通便利，设施齐全。适合露营新手入门体验，也是家庭周末短途出游的理想选择。森林氧吧，空气清新。',
+                images: [
+                    'https://picsum.photos/seed/mangshan1/800/500',
+                    'https://picsum.photos/seed/mangshan2/800/500',
+                    'https://picsum.photos/seed/mangshan3/800/500',
+                    'https://picsum.photos/seed/mangshan4/800/500',
+                ],
+                categories: ['亲子露营'],
+                suitableFor: ['新手', '亲子', '家庭', '周末短途'],
+                features: [
+                    { name: '可明火', available: false },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: true },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: true },
+                    { name: '近郊便捷', available: true },
+                ],
+                timeline: [
+                    { time: '09:00', desc: '市区出发，车程约1小时' },
+                    { time: '10:00', desc: '到达蟒山营地，办理入营' },
+                    { time: '10:30', desc: '搭建帐篷/领取租赁装备' },
+                    { time: '12:00', desc: '午餐：营地餐厅或自备' },
+                    { time: '14:00', desc: '蟒山森林公园徒步' },
+                    { time: '17:00', desc: '返回营地，准备晚餐' },
+                    { time: '18:30', desc: '晚餐（营地禁用明火，使用气炉）' },
+                    { time: '20:00', desc: '森林夜话，聆听自然之声' },
+                    { time: '07:30', desc: '晨起森林浴（次日）' },
+                    { time: '08:30', desc: '早餐' },
+                    { time: '10:00', desc: '收拾装备，拔营' },
+                    { time: '11:00', desc: '轻松返程' },
+                ],
+                equipment: {
+                    must: ['三季帐篷', '睡袋(5°C)', '防潮垫', '头灯', '急救包'],
+                    suggest: ['折叠椅', '折叠桌', '营地灯', '气炉', '防晒霜'],
+                    rent: ['帐篷', '睡袋', '防潮垫', '折叠桌椅', '气炉'],
+                },
+                bestSeasons: [4, 5, 6, 7, 8, 9, 10],
+                seasonNote: '4-10月开放，距市区近适合随时出发。春季山花烂漫，是入门露营的绝佳选择。禁止明火，需使用气炉。',
+                isSpringRecommended: true,
+            }, {
+                id: 8,
+                name: '爨底下',
+                location: '门头沟区·爨底下古村',
+                description: '在明清古村落旁露营，感受历史与自然的交融。白天探访古村文化，夜晚在古村外的营地仰望星空。独特的文化露营体验，别具一格。',
+                images: [
+                    'https://picsum.photos/seed/cuan1/800/500',
+                    'https://picsum.photos/seed/cuan2/800/500',
+                    'https://picsum.photos/seed/cuan3/800/500',
+                    'https://picsum.photos/seed/cuan4/800/500',
+                ],
+                categories: ['观星胜地'],
+                suitableFor: ['文化爱好者', '摄影', '情侣', '资深露营者'],
+                features: [
+                    { name: '可明火', available: true },
+                    { name: '有厕所', available: true },
+                    { name: '有淋浴', available: false },
+                    { name: '宠物友好', available: true },
+                    { name: '装备租赁', available: false },
+                    { name: '文化体验', available: true },
+                ],
+                timeline: [
+                    { time: '08:00', desc: '出发前往门头沟' },
+                    { time: '10:00', desc: '抵达爨底下古村，停车' },
+                    { time: '10:30', desc: '探访古村落，拍摄人文风光' },
+                    { time: '12:30', desc: '午餐：古村农家菜' },
+                    { time: '14:00', desc: '前往村外营地，搭建帐篷' },
+                    { time: '16:00', desc: '周边山野徒步' },
+                    { time: '18:00', desc: '准备篝火晚餐' },
+                    { time: '20:00', desc: '古村夜景拍摄/篝火夜话' },
+                    { time: '07:00', desc: '晨起拍摄古村晨雾（次日）' },
+                    { time: '08:30', desc: '早餐' },
+                    { time: '10:00', desc: '拔营，整理装备' },
+                    { time: '11:00', desc: '返程，可顺路游览一线天' },
+                ],
+                equipment: {
+                    must: ['三季帐篷', '睡袋(0°C)', '防潮垫', '头灯', '急救包', '相机'],
+                    suggest: ['折叠椅', '营地灯', '保温杯', '防晒霜', '驱蚊液'],
+                    rent: [],
+                },
+                bestSeasons: [4, 5, 6, 7, 8, 9, 10],
+                seasonNote: '4-10月适宜，春秋最佳。古村与露营结合，体验独特。春季古村杏花盛开，别有韵味。',
+                isSpringRecommended: false,
+            }];
+
+            // ==================== 全局状态 ====================
+            let currentPage = 'home';
+            let currentDetailId = null;
+            let previousPage = 'home';
+            let activeCategory = 'all';
+            let favorites = JSON.parse(localStorage.getItem('campFavorites') || '[]');
+            let carouselIndex = 0;
+            let carouselInterval = null;
+            let galleryIndex = 0;
+            let toastTimer = null;
+
+            // ==================== DOM引用 ====================
+            const app = document.getElementById('app');
+            const pageHome = document.getElementById('page-home');
+            const pageDetail = document.getElementById('page-detail');
+            const pageProfile = document.getElementById('page-profile');
+            const campgroundList = document.getElementById('campground-list');
+            const favoritesList = document.getElementById('favorites-list');
+            const favoritesEmpty = document.getElementById('favorites-empty');
+            const detailContent = document.getElementById('detail-content');
+            const galleryTrack = document.getElementById('gallery-track');
+            const galleryDots = document.getElementById('gallery-dots');
+            const carouselTrack = document.getElementById('carousel-track');
+            const carouselDotsEl = document.getElementById('carousel-dots');
+            const toast = document.getElementById('toast');
+            const navFavBadge = document.getElementById('nav-fav-badge');
+            const profileFavCount = document.getElementById('profile-fav-count');
+            const listTitleText = document.getElementById('list-title-text');
+            const clearFilterBtn = document.getElementById('clear-filter');
+            const categoryNav = document.getElementById('category-nav');
+
+            // ==================== 工具函数 ====================
+            function saveFavorites() {
+                localStorage.setItem('campFavorites', JSON.stringify(favorites));
+            }
+
+            function isFavorited(id) {
+                return favorites.includes(id);
+            }
+
+            function toggleFavorite(id) {
+                const idx = favorites.indexOf(id);
+                if (idx > -1) {
+                    favorites.splice(idx, 1);
+                    showToast('已取消收藏');
+                    return false;
+                } else {
+                    favorites.push(id);
+                    showToast('已加入收藏 ❤️');
+                    return true;
+                }
+            }
+
+            function showToast(msg) {
+                if (toastTimer) clearTimeout(toastTimer);
+                toast.textContent = msg;
+                toast.style.display = 'block';
+                toast.classList.remove('leaving');
+                toast.style.animation = 'none';
+                void toast.offsetWidth;
+                toast.style.animation = 'toastIn 0.3s ease-out';
+                toastTimer = setTimeout(() => {
+                    toast.classList.add('leaving');
+                    toastTimer = setTimeout(() => {
+                        toast.style.display = 'none';
+                        toast.classList.remove('leaving');
+                    }, 250);
+                }, 1800);
+            }
+
+            function updateFavBadge() {
+                const count = favorites.length;
+                navFavBadge.textContent = count > 0 ? count : '';
+                navFavBadge.style.display = count > 0 ? 'flex' : 'none';
+                if (profileFavCount) profileFavCount.textContent = count;
+            }
+
+            function getFilteredCampgrounds() {
+                if (activeCategory === 'all') {
+                    // 默认显示当季精选（春季推荐）
+                    const springRecs = campgrounds.filter(c => c.isSpringRecommended);
+                    // 如果当季精选不足，补充其他营地
+                    const others = campgrounds.filter(c => !c.isSpringRecommended);
+                    return [...springRecs, ...others];
+                }
+                return campgrounds.filter(c => c.categories.includes(activeCategory));
+            }
+
+            // ==================== 轮播图 ====================
+            const carouselData = [
+                { img: 'https://picsum.photos/seed/carousel1/800/500', title: '海坨山谷', sub: '高山草甸·观星胜地',
+                    id: 1 },
+                { img: 'https://picsum.photos/seed/carousel2/800/500', title: '金海湖', sub: '湖畔落日·亲子天堂',
+                id: 2 },
+                { img: 'https://picsum.photos/seed/carousel3/800/500', title: '白河湾', sub: '峡谷溪流·篝火派对',
+                id: 3 },
+                { img: 'https://picsum.photos/seed/carousel4/800/500', title: '百里山水画廊', sub: '极致星空·静谧峡谷',
+                    id: 6 },
+                { img: 'https://picsum.photos/seed/carousel5/800/500', title: '日光山谷', sub: '轻奢体验·全装备租赁',
+                id: 4 },
+            ];
+
+            function buildCarousel() {
+                carouselTrack.innerHTML = carouselData.map((item, i) => `
+                    <div class="carousel-slide" data-id="${item.id}" style="cursor:pointer;">
+                        <img src="${item.img}" alt="${item.title}" loading="${i===0?'eager':'lazy'}" draggable="false">
+                        <div class="slide-overlay">
+                            <div class="slide-title">${item.title}</div>
+                            <div class="slide-sub">${item.sub}</div>
+                        </div>
+                    </div>
+                `).join('');
+                carouselDotsEl.innerHTML = carouselData.map((_, i) => `
+                    <span class="carousel-dot${i===0?' active':''}" data-index="${i}"></span>
+                `).join('');
+                carouselIndex = 0;
+                updateCarouselPosition();
+                bindCarouselEvents();
+                startCarouselAuto();
+            }
+
+            function updateCarouselPosition() {
+                carouselTrack.style.transform = `translateX(-${carouselIndex * 100}%)`;
+                const dots = carouselDotsEl.querySelectorAll('.carousel-dot');
+                dots.forEach((d, i) => d.classList.toggle('active', i === carouselIndex));
+            }
+
+            function goToCarousel(index) {
+                const total = carouselData.length;
+                carouselIndex = ((index % total) + total) % total;
+                updateCarouselPosition();
+            }
+
+            function startCarouselAuto() {
+                stopCarouselAuto();
+                carouselInterval = setInterval(() => {
+                    goToCarousel(carouselIndex + 1);
+                }, 4000);
+            }
+
+            function stopCarouselAuto() {
+                if (carouselInterval) {
+                    clearInterval(carouselInterval);
+                    carouselInterval = null;
+                }
+            }
+
+            function bindCarouselEvents() {
+                // 点击slide进入详情
+                carouselTrack.querySelectorAll('.carousel-slide').forEach(slide => {
+                    slide.addEventListener('click', (e) => {
+                        const id = parseInt(slide.dataset.id);
+                        if (id) openDetail(id);
+                    });
+                });
+                // 指示器点击
+                carouselDotsEl.querySelectorAll('.carousel-dot').forEach(dot => {
+                    dot.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const idx = parseInt(dot.dataset.index);
+                        goToCarousel(idx);
+                        startCarouselAuto();
+                    });
+                });
+                // 箭头
+                document.getElementById('carousel-prev').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToCarousel(carouselIndex - 1);
+                    startCarouselAuto();
+                });
+                document.getElementById('carousel-next').addEventListener('click', (e) => {
+                    e.stopPropagation();
+                    goToCarousel(carouselIndex + 1);
+                    startCarouselAuto();
+                });
+                // 触摸滑动
+                let touchStartX = 0;
+                let touchEndX = 0;
+                const carouselEl = document.getElementById('hero-carousel');
+                carouselEl.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                    stopCarouselAuto();
+                }, { passive: true });
+                carouselEl.addEventListener('touchend', (e) => {
+                    touchEndX = e.changedTouches[0].screenX;
+                    const diff = touchStartX - touchEndX;
+                    if (Math.abs(diff) > 40) {
+                        if (diff > 0) goToCarousel(carouselIndex + 1);
+                        else goToCarousel(carouselIndex - 1);
+                    }
+                    startCarouselAuto();
+                });
+                // 鼠标悬停暂停
+                carouselEl.addEventListener('mouseenter', stopCarouselAuto);
+                carouselEl.addEventListener('mouseleave', startCarouselAuto);
+            }
+
+            // ==================== 营地列表渲染 ====================
+            function renderCampgroundList(container, camps, showEmpty = true) {
+                if (camps.length === 0) {
+                    if (showEmpty && container === campgroundList) {
+                        container.innerHTML = `
+                            <div class="empty-state">
+                                <span class="empty-icon">🔍</span>
+                                <span class="empty-text">该分类下暂无营地</span>
+                                <span class="empty-sub">试试其他分类吧</span>
+                            </div>`;
+                    } else if (container === favoritesList) {
+                        container.innerHTML = '';
+                        if (favoritesEmpty) favoritesEmpty.style.display = 'block';
+                    }
+                    return;
+                }
+                if (container === favoritesList && favoritesEmpty) {
+                    favoritesEmpty.style.display = 'none';
+                }
+                container.innerHTML = camps.map(camp => {
+                    const fav = isFavorited(camp.id);
+                    return `
+                    <div class="camp-card" data-id="${camp.id}">
+                        <div class="card-img-wrap">
+                            <img src="${camp.images[0]}" alt="${camp.name}" loading="lazy" draggable="false">
+                            <div class="card-tags">
+                                ${camp.categories.slice(0,2).map(cat=>`<span class="card-tag">${cat}</span>`).join('')}
+                            </div>
+                            <button class="card-fav-btn${fav?' favorited':''}" data-id="${camp.id}" aria-label="收藏">
+                                ${fav?'❤️':'🤍'}
+                            </button>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-name">${camp.name}</div>
+                            <div class="card-location">📍 ${camp.location}</div>
+                            <div class="card-features">
+                                ${camp.features.filter(f=>f.available).slice(0,3).map(f=>`<span class="card-feature">✓ ${f.name}</span>`).join('')}
+                                ${camp.features.filter(f=>f.available).length>3?`<span class="card-feature">+更多</span>`:''}
+                            </div>
+                        </div>
+                    </div>`;
+                }).join('');
+
+                // 绑定卡片点击
+                container.querySelectorAll('.camp-card').forEach(card => {
+                    card.addEventListener('click', (e) => {
+                        if (e.target.closest('.card-fav-btn')) return;
+                        const id = parseInt(card.dataset.id);
+                        if (id) openDetail(id);
+                    });
+                });
+                // 绑定收藏按钮
+                container.querySelectorAll('.card-fav-btn').forEach(btn => {
+                    btn.addEventListener('click', (e) => {
+                        e.stopPropagation();
+                        const id = parseInt(btn.dataset.id);
+                        const nowFav = toggleFavorite(id);
+                        saveFavorites();
+                        updateFavBadge();
+                        // 更新按钮状态
+                        btn.classList.toggle('favorited', nowFav);
+                        btn.innerHTML = nowFav ? '❤️' : '🤍';
+                        // 如果在收藏页，重新渲染
+                        if (currentPage === 'profile') {
+                            renderFavorites();
+                        }
+                        // 同步更新详情页按钮
+                        syncDetailFavBtn(id, nowFav);
+                        // 同步更新列表中同一营地的其他卡片
+                        syncListFavBtns(id, nowFav);
+                    });
+                });
+            }
+
+            function syncListFavBtns(id, fav) {
+                document.querySelectorAll(`.card-fav-btn[data-id="${id}"]`).forEach(b => {
+                    b.classList.toggle('favorited', fav);
+                    b.innerHTML = fav ? '❤️' : '🤍';
+                });
+            }
+
+            function syncDetailFavBtn(id, fav) {
+                const btn = document.getElementById('detail-fav-btn');
+                if (btn && currentDetailId === id) {
+                    btn.classList.toggle('favorited', fav);
+                    btn.innerHTML = fav ? '❤️' : '🤍';
+                }
+            }
+
+            function refreshHomeList() {
+                const filtered = getFilteredCampgrounds();
+                renderCampgroundList(campgroundList, filtered);
+                if (activeCategory === 'all') {
+                    listTitleText.textContent = '当季精选营地';
+                    clearFilterBtn.style.display = 'none';
+                } else {
+                    listTitleText.textContent = `"${activeCategory}" 营地`;
+                    clearFilterBtn.style.display = 'inline-flex';
+                }
+            }
+
+            function renderFavorites() {
+                const favCamps = campgrounds.filter(c => favorites.includes(c.id));
+                renderCampgroundList(favoritesList, favCamps, true);
+                if (favCamps.length === 0 && favoritesEmpty) {
+                    favoritesEmpty.style.display = 'block';
+                }
+            }
+
+            // ==================== 详情页 ====================
+            function buildDetailGallery(images) {
+                galleryTrack.innerHTML = images.map((img, i) => `
+                    <div class="gallery-slide">
+                        <img src="${img}" alt="营地图片 ${i+1}" loading="${i===0?'eager':'lazy'}" draggable="false">
+                    </div>
+                `).join('');
+                galleryDots.innerHTML = images.map((_, i) => `
+                    <span class="gallery-dot${i===0?' active':''}" data-index="${i}"></span>
+                `).join('');
+                galleryIndex = 0;
+                updateGalleryPosition();
+                bindGalleryEvents();
+            }
+
+            function updateGalleryPosition() {
+                galleryTrack.style.transform = `translateX(-${galleryIndex * 100}%)`;
+                const dots = galleryDots.querySelectorAll('.gallery-dot');
+                dots.forEach((d, i) => d.classList.toggle('active', i === galleryIndex));
+            }
+
+            function goToGallery(index) {
+                const slides = galleryTrack.querySelectorAll('.gallery-slide');
+                const total = slides.length;
+                galleryIndex = ((index % total) + total) % total;
+                updateGalleryPosition();
+            }
+
+            function bindGalleryEvents() {
+                document.getElementById('gallery-prev').onclick = (e) => {
+                    e.stopPropagation();
+                    goToGallery(galleryIndex - 1);
+                };
+                document.getElementById('gallery-next').onclick = (e) => {
+                    e.stopPropagation();
+                    goToGallery(galleryIndex + 1);
+                };
+                galleryDots.querySelectorAll('.gallery-dot').forEach(dot => {
+                    dot.onclick = (e) => {
+                        e.stopPropagation();
+                        goToGallery(parseInt(dot.dataset.index));
+                    };
+                });
+                // 触摸滑动
+                let touchStartX = 0;
+                const galleryEl = document.getElementById('detail-gallery');
+                galleryEl.addEventListener('touchstart', (e) => {
+                    touchStartX = e.changedTouches[0].screenX;
+                }, { passive: true });
+                galleryEl.addEventListener('touchend', (e) => {
+                    const diff = touchStartX - e.changedTouches[0].screenX;
+                    if (Math.abs(diff) > 40) {
+                        if (diff > 0) goToGallery(galleryIndex + 1);
+                        else goToGallery(galleryIndex - 1);
+                    }
+                });
+            }
+
+            function buildDetailContent(camp) {
+                const fav = isFavorited(camp.id);
+                const featureHTML = camp.features.map(f => {
+                    const cls = f.available ? 'available' : 'unavailable';
+                    const label = f.available ? (f.note || f.name) : f.name;
+                    return `<span class="feature-chip ${cls}">${f.available?'✓':'✗'} ${label}</span>`;
+                }).join('');
+
+                const timelineHTML = camp.timeline.map(t => `
+                    <div class="timeline-item">
+                        <div class="tl-time">${t.time}</div>
+                        <div class="tl-desc">${t.desc}</div>
+                    </div>
+                `).join('');
+
+                const eqMust = camp.equipment.must.map(e => `<li>${e}</li>`).join('');
+                const eqSuggest = camp.equipment.suggest.map(e => `<li>${e}</li>`).join('');
+                const eqRent = camp.equipment.rent.length > 0 ?
+                    camp.equipment.rent.map(e => `<li>${e}</li>`).join('') :
+                    '<li style="color:#a06060;">该营地暂不提供租赁服务</li>';
+
+                const seasonHTML = Array.from({ length: 12 }, (_, i) => {
+                    const month = i + 1;
+                    let cls = '';
+                    if (camp.bestSeasons.includes(month)) cls = 'best';
+                    else if (camp.bestSeasons.includes(month - 1) || camp.bestSeasons.includes(month + 1)) cls =
+                        'good';
+                    return `<span class="season-month ${cls}">${month}月</span>`;
+                }).join('');
+
+                const peopleTagsHTML = camp.suitableFor.map(p =>
+                    `<span class="detail-tag people-tag">${p}</span>`
+                ).join('');
+
+                return `
+                    <div class="detail-header-row">
+                        <div>
+                            <div class="detail-name">${camp.name}</div>
+                            <div class="detail-location">📍 ${camp.location}</div>
+                        </div>
+                        <button class="detail-fav-btn-large${fav?' favorited':''}" id="detail-fav-btn" data-id="${camp.id}">
+                            ${fav?'❤️':'🤍'}
+                        </button>
+                    </div>
+                    <div class="detail-tags-row">
+                        ${camp.categories.map(c=>`<span class="detail-tag">${c}</span>`).join('')}
+                        ${peopleTagsHTML}
+                    </div>
+                    <div class="detail-section">
+                        <div class="section-label"><span class="label-icon">📋</span>营地特色</div>
+                        <div class="feature-chips">${featureHTML}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="section-label"><span class="label-icon">🕐</span>两天一夜·行程建议</div>
+                        <div class="timeline">${timelineHTML}</div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="section-label"><span class="label-icon">🎒</span>装备建议清单</div>
+                        <div class="equipment-grid">
+                            <div class="equipment-category">
+                                <div class="eq-cat-title"><span class="badge must">必备</span> 必备装备</div>
+                                <ul>${eqMust}</ul>
+                            </div>
+                            <div class="equipment-category">
+                                <div class="eq-cat-title"><span class="badge suggest">建议</span> 建议携带</div>
+                                <ul>${eqSuggest}</ul>
+                            </div>
+                            <div class="equipment-category">
+                                <div class="eq-cat-title"><span class="badge rent">租赁</span> 营地可租赁</div>
+                                <ul>${eqRent}</ul>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="detail-section">
+                        <div class="section-label"><span class="label-icon">📅</span>最佳露营季节</div>
+                        <div class="season-months">${seasonHTML}</div>
+                        <div class="season-note">💡 ${camp.seasonNote}</div>
+                    </div>
+                `;
+            }
+
+            function openDetail(id) {
+                const camp = campgrounds.find(c => c.id === id);
+                if (!camp) return;
+                previousPage = currentPage;
+                currentDetailId = id;
+                currentPage = 'detail';
+                buildDetailGallery(camp.images);
+                detailContent.innerHTML = buildDetailContent(camp);
+                pageHome.style.display = 'none';
+                pageProfile.style.display = 'none';
+                pageDetail.style.display = 'block';
+                document.querySelector('.bottom-nav').style.display = 'none';
+                // 滚动到顶部
+                pageDetail.scrollTop = 0;
+                // 绑定收藏按钮
+                const favBtn = document.getElementById('detail-fav-btn');
+                if (favBtn) {
+                    favBtn.addEventListener('click', () => {
+                        const nowFav = toggleFavorite(id);
+                        saveFavorites();
+                        updateFavBadge();
+                        favBtn.classList.toggle('favorited', nowFav);
+                        favBtn.innerHTML = nowFav ? '❤️' : '🤍';
+                        syncListFavBtns(id, nowFav);
+                        if (previousPage === 'profile') renderFavorites();
+                    });
+                }
+                // 高亮月份图例
+                updateSeasonLegend();
+            }
+
+            function updateSeasonLegend() {
+                // 已在buildDetailContent中通过bestSeasons处理
+            }
+
+            function closeDetail() {
+                currentPage = previousPage;
+                currentDetailId = null;
+                pageDetail.style.display = 'none';
+                document.querySelector('.bottom-nav').style.display = 'flex';
+                if (currentPage === 'home') {
+                    pageHome.style.display = 'flex';
+                    pageProfile.style.display = 'none';
+                    refreshHomeList();
+                } else {
+                    pageHome.style.display = 'none';
+                    pageProfile.style.display = 'flex';
+                    renderFavorites();
+                }
+                updateNavActive();
+                updateFavBadge();
+            }
+
+            // ==================== 页面导航 ====================
+            function updateNavActive() {
+                const navItems = document.querySelectorAll('.bottom-nav .nav-item');
+                navItems.forEach(item => {
+                    item.classList.toggle('active', item.dataset.page === currentPage);
+                });
+            }
+
+            function goToPage(page) {
+                if (currentPage === 'detail') {
+                    // 如果在详情页，先关闭
+                    pageDetail.style.display = 'none';
+                    document.querySelector('.bottom-nav').style.display = 'flex';
+                }
+                currentPage = page;
+                currentDetailId = null;
+                pageHome.style.display = page === 'home' ? 'flex' : 'none';
+                pageProfile.style.display = page === 'profile' ? 'flex' : 'none';
+                pageDetail.style.display = 'none';
+                document.querySelector('.bottom-nav').style.display = 'flex';
+                updateNavActive();
+                if (page === 'home') {
+                    refreshHomeList();
+                } else if (page === 'profile') {
+                    renderFavorites();
+                }
+                updateFavBadge();
+                // 滚动到顶部
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+                if (page === 'profile') pageProfile.scrollTop = 0;
+                if (page === 'home') pageHome.scrollTop = 0;
+            }
+
+            // ==================== 分类筛选 ====================
+            function setCategory(category) {
+                activeCategory = category;
+                // 更新分类chip样式
+                categoryNav.querySelectorAll('.category-chip').forEach(chip => {
+                    chip.classList.toggle('active', chip.dataset.category === category);
+                });
+                refreshHomeList();
+                // 滚动到列表区域
+                document.getElementById('list-section-header').scrollIntoView({ behavior: 'smooth',
+                block: 'start' });
+            }
+
+            // ==================== 事件绑定 ====================
+            // 底部导航
+            document.getElementById('nav-home').addEventListener('click', () => goToPage('home'));
+            document.getElementById('nav-profile').addEventListener('click', () => goToPage('profile'));
+
+            // 详情页返回
+            document.getElementById('btn-detail-back').addEventListener('click', closeDetail);
+
+            // 分类导航
+            categoryNav.querySelectorAll('.category-chip').forEach(chip => {
+                chip.addEventListener('click', () => {
+                    setCategory(chip.dataset.category);
+                });
+            });
+
+            // 清除筛选
+            clearFilterBtn.addEventListener('click', () => {
+                setCategory('all');
+            });
+
+            // 监听详情页的滚动以添加header阴影
+            const detailPageEl = document.getElementById('page-detail');
+            detailPageEl.addEventListener('scroll', () => {
+                const header = document.getElementById('detail-header');
+                if (header) {
+                    header.classList.toggle('scrolled', detailPageEl.scrollTop > 10);
+                }
+            });
+
+            // 监听首页滚动
+            const homePageEl = document.getElementById('page-home');
+            homePageEl.addEventListener('scroll', () => {
+                const header = document.getElementById('home-header');
+                if (header) {
+                    header.classList.toggle('scrolled', homePageEl.scrollTop > 10);
+                }
+            });
+
+            // 监听个人中心滚动
+            const profilePageEl = document.getElementById('page-profile');
+            profilePageEl.addEventListener('scroll', () => {
+                const header = document.getElementById('profile-header');
+                if (header) {
+                    header.classList.toggle('scrolled', profilePageEl.scrollTop > 10);
+                }
+            });
+
+            // ==================== 初始化 ====================
+            function init() {
+                buildCarousel();
+                refreshHomeList();
+                renderFavorites();
+                updateFavBadge();
+                updateNavActive();
+                // 确保初始状态正确
+                pageHome.style.display = 'flex';
+                pageProfile.style.display = 'none';
+                pageDetail.style.display = 'none';
+                document.querySelector('.bottom-nav').style.display = 'flex';
+            }
+
+            init();
+
+            console.log('🏕️  京郊露营地网站已就绪！');
+            console.log('   - 首页轮播：5张精选大图');
+            console.log('   - 营地总数：' + campgrounds.length + ' 个');
+            console.log('   - 分类筛选：亲子露营 | 观星胜地 | 篝火派对 | 水岸营地');
+            console.log('   - 收藏功能：基于 localStorage 持久化');
+            console.log('   - 当前季节：春季（当季精选已标注）');
+            console.log('   💡 点击营地卡片查看详情，点击心心收藏营地');
+        })();
+    </script>
+</body>
+</html>
